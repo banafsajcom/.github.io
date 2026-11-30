@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>مجلة بنفسج | دليل الأقسام والمقالات</title>
-  <meta name="description" content="مجلة بنفسج: تصفحي جميع أقسام الأزياء، الفساتين، العطور، والمقالات الحصرية.">
+  <title id="pageTitle">مجلة بنفسج | دليل الأقسام والمقالات</title>
+  <meta name="description" id="pageDesc" content="مجلة بنفسج: تصفحي جميع أقسام الأزياء، الفساتين، العطور، والمقالات الحصرية.">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root { --primary: #6B2D7B; --primary-dark: #4A1C55; --bg: #F8F5FA; --text: #2D1B36; --border: #E8DFF0; }
@@ -32,70 +32,160 @@
 </head>
 <body>
   <header>
-    <a href="index.html">← العودة للمتجر</a>
+    <a href="index.html" id="backLink">← العودة للمتجر</a>
   </header>
 
   <div class="container">
-    <h1 style="text-align: center; color: var(--primary);">مجلة بنفسج 💜</h1>
-    <p style="text-align: center; color: #666; margin-bottom: 30px;">دليلك الشامل لجميع الأقسام والمقالات في مكان واحد.</p>
+    <h1 style="text-align: center; color: var(--primary);" id="mainTitle">مجلة بنفسج 💜</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;" id="mainSubtitle">دليلك الشامل لجميع الأقسام والمقالات في مكان واحد.</p>
 
     <!-- قسم تصفح الأقسام (يُبنى تلقائياً) -->
-    <h2 class="section-title">تصفحي الأقسام</h2>
+    <h2 class="section-title" id="categoriesTitle">تصفحي الأقسام</h2>
     <div class="grid" id="categoriesGrid"></div>
 
     <!-- قسم المقالات (يمكنك إضافة مقالات جديدة هنا بسهولة) -->
-    <h2 class="section-title">مقالات ونصائح</h2>
+    <h2 class="section-title" id="articlesTitle">مقالات ونصائح</h2>
     <div class="article-grid" id="articlesGrid"></div>
   </div>
 
   <!-- استدعاء ملف المنتجات لمعرفة الأقسام الموجودة -->
   <script src="products.js"></script>
   <script>
-    // 1. إعدادات الأقسام (تتحدث تلقائياً إذا أضفت قسماً جديداً في index)
-    const categories = {
-      wedding:   '👰 فساتين الزفاف',
-      dresses:   '👗 فساتين سهرة',
-      coats:     '🧥 المعاطف والجاكيتات',
-      sets:      '🛍️ الأطقم والبدلات',
-      tops:      '👚 البلوزات والتوبات',
-      skirts:    '👗 التنانير',
-      loungewear:'🩳 ملابس النوم',
-      shoes:     '👠 الأحذية والبوتات',
-      bags:      '👜 الحقائب',
-      jewelry:   '💍 المجوهرات',
-      watches:   '⌚ الساعات',
-      perfumes:  '🌸 العطور'
+    // ========== نظام اللغات ==========
+    const translations = {
+      ar: {
+        pageTitle: "مجلة بنفسج | دليل الأقسام والمقالات",
+        pageDesc: "مجلة بنفسج: تصفحي جميع أقسام الأزياء، الفساتين، العطور، والمقالات الحصرية.",
+        backLink: "← العودة للمتجر",
+        mainTitle: "مجلة بنفسج 💜",
+        mainSubtitle: "دليلك الشامل لجميع الأقسام والمقالات في مكان واحد.",
+        categoriesTitle: "تصفحي الأقسام",
+        articlesTitle: "مقالات ونصائح",
+        readArticle: "اقرئي المقال",
+        categories: {
+          wedding:   '👰 فساتين الزفاف',
+          dresses:   '👗 فساتين سهرة',
+          coats:     '🧥 المعاطف والجاكيتات',
+          sets:      '🛍️ الأطقم والبدلات',
+          tops:      '👚 البلوزات والتوبات',
+          skirts:    '👗 التنانير',
+          loungewear:'🩳 ملابس النوم',
+          shoes:     '👠 الأحذية والبوتات',
+          bags:      '👜 الحقائب',
+          jewelry:   '💍 المجوهرات',
+          watches:   '⌚ الساعات',
+          perfumes:  '🌸 العطور'
+        },
+        articles: [
+          {
+            title: "دليل الشراء من شي إن: كيف تختارين فستان السهرة؟",
+            desc: "اكتشفي كيف تختارين المقاس الصحيح، وتتجنبين أخطاء الشراء، مع مجموعة مختارة من الفساتين.",
+            image: "https://img.ltwebstatic.com/v4/j/pi/2025/06/25/75/1750853143dabf5cb55a208767c3ec8f96f39eea96_thumbnail_405x552.jpg",
+            link: "blog/shein-buying-guide.html"
+          }
+        ]
+      },
+      en: {
+        pageTitle: "Banafsaj Magazine | Categories & Articles Guide",
+        pageDesc: "Banafsaj Magazine: Browse all fashion categories, dresses, perfumes, and exclusive articles.",
+        backLink: "← Back to Store",
+        mainTitle: "Banafsaj Magazine 💜",
+        mainSubtitle: "Your complete guide to all categories and articles in one place.",
+        categoriesTitle: "Browse Categories",
+        articlesTitle: "Articles & Tips",
+        readArticle: "Read Article",
+        categories: {
+          wedding:   '👰 Wedding Dresses',
+          dresses:   '👗 Evening Dresses',
+          coats:     '🧥 Coats & Jackets',
+          sets:      '🛍️ Sets & Suits',
+          tops:      '👚 Tops & Blouses',
+          skirts:    '👗 Skirts',
+          loungewear:'🩳 Loungewear',
+          shoes:     '👠 Shoes & Boots',
+          bags:      '👜 Bags',
+          jewelry:   '💍 Jewelry',
+          watches:   '⌚ Watches',
+          perfumes:  '🌸 Perfumes'
+        },
+        articles: [
+          {
+            title: "Shein Buying Guide: How to Choose the Perfect Evening Dress?",
+            desc: "Discover how to choose the right size, avoid common buying mistakes, with a curated selection of dresses.",
+            image: "https://img.ltwebstatic.com/v4/j/pi/2025/06/25/75/1750853143dabf5cb55a208767c3ec8f96f39eea96_thumbnail_405x552.jpg",
+            link: "blog/shein-buying-guide.html"
+          }
+        ]
+      }
     };
 
-    const catGrid = document.getElementById('categoriesGrid');
-    for (const [key, title] of Object.entries(categories)) {
-      catGrid.innerHTML += `<a href="index.html?cat=${key}" class="category-card">${title}</a>`;
+    // تحديد اللغة الحالية (من localStorage أو افتراضياً عربي)
+    function getCurrentLang() {
+      // جرب عدة مفاتيح شائعة
+      return localStorage.getItem('lang') 
+          || localStorage.getItem('language') 
+          || localStorage.getItem('siteLang')
+          || 'ar';
     }
 
-    // 2. قائمة المقالات (أضف أي مقال جديد هنا في المستقبل)
-    const articles = [
-      {
-        title: "دليل الشراء من شي إن: كيف تختارين فستان السهرة؟",
-        desc: "اكتشفي كيف تختارين المقاس الصحيح، وتتجنبين أخطاء الشراء، مع مجموعة مختارة من الفساتين.",
-        image: "https://img.ltwebstatic.com/v4/j/pi/2025/06/25/75/1750853143dabf5cb55a208767c3ec8f96f39eea96_thumbnail_405x552.jpg",
-        link: "blog/shein-buying-guide.html"
-      }
-      // لإضافة مقال جديد، انسخ الكود من { إلى } وضع فاصلة قبله، وغير البيانات
-    ];
+    function applyLanguage(lang) {
+      const t = translations[lang] || translations.ar;
+      const isRTL = lang === 'ar';
 
-    const artGrid = document.getElementById('articlesGrid');
-    articles.forEach(art => {
-      artGrid.innerHTML += `
-        <div class="article-card">
-          <img src="${art.image}" alt="${art.title}">
-          <div class="body">
-            <h3>${art.title}</h3>
-            <p>${art.desc}</p>
-            <a href="${art.link}" class="btn">اقرئي المقال</a>
+      // اتجاه الصفحة
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+
+      // النصوص الثابتة
+      document.getElementById('pageTitle').textContent = t.pageTitle;
+      document.getElementById('pageDesc').setAttribute('content', t.pageDesc);
+      document.getElementById('backLink').textContent = t.backLink;
+      document.getElementById('mainTitle').textContent = t.mainTitle;
+      document.getElementById('mainSubtitle').textContent = t.mainSubtitle;
+      document.getElementById('categoriesTitle').textContent = t.categoriesTitle;
+      document.getElementById('articlesTitle').textContent = t.articlesTitle;
+
+      // الأقسام
+      const catGrid = document.getElementById('categoriesGrid');
+      catGrid.innerHTML = '';
+      for (const [key, title] of Object.entries(t.categories)) {
+        catGrid.innerHTML += `<a href="index.html?cat=${key}" class="category-card">${title}</a>`;
+      }
+
+      // المقالات
+      const artGrid = document.getElementById('articlesGrid');
+      artGrid.innerHTML = '';
+      t.articles.forEach(art => {
+        artGrid.innerHTML += `
+          <div class="article-card">
+            <img src="${art.image}" alt="${art.title}">
+            <div class="body">
+              <h3>${art.title}</h3>
+              <p>${art.desc}</p>
+              <a href="${art.link}" class="btn">${t.readArticle}</a>
+            </div>
           </div>
-        </div>
-      `;
+        `;
+      });
+    }
+
+    // تشغيل عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(getCurrentLang());
     });
+
+    // الاستماع لتغيير اللغة (إذا كان هناك زر تبديل في الموقع)
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'lang' || e.key === 'language' || e.key === 'siteLang') {
+        applyLanguage(e.newValue || 'ar');
+      }
+    });
+
+    // دالة يمكن استدعاؤها من الخارج عند تبديل اللغة
+    window.switchMagazineLang = function(lang) {
+      localStorage.setItem('lang', lang);
+      applyLanguage(lang);
+    };
   </script>
 </body>
 </html>
