@@ -118,37 +118,24 @@
       perfumes:   svg('<path d="M8 10h8v11H8zM10 6h4v4h-4zM11 3h2v3h-2z"/>')
     };
 
-    // إذا لم توجد الصورة يظهر الرسم الاحتياطي بدل صورة مكسورة
-    // كلمات بحث لصور حقيقية من الإنترنت (تُستخدم تلقائياً إذا لم تضعي صورة محلية)
-    const KW = {
-      wedding: 'wedding,dress', dresses: 'evening,gown', coats: 'coat,fashion', sets: 'suit,women',
-      tops: 'blouse,fashion', skirts: 'skirt,fashion', loungewear: 'pajamas,women', shoes: 'highheels,shoes',
-      bags: 'handbag', jewelry: 'jewelry,ring', watches: 'wristwatch', perfumes: 'perfume,bottle'
-    };
-    let lockN = 0;
+    // صورة ثابتة محلية من مجلد المشروع دون أي روابط خارجية
     function imgFail(img, key) {
-      if (!img.getAttribute('data-web')) {
-        img.setAttribute('data-web', '1');
-        lockN++;
-        img.src = 'https://loremflickr.com/600/450/' + KW[key] + '?lock=' + (lockN + 10);
-      } else {
-        img.parentNode.innerHTML = ICONS[key];
-      }
+      img.parentNode.innerHTML = ICONS[key];
     }
 
     const categories = [
-      { key: 'wedding',    ar: 'فساتين الزفاف',     en: 'Wedding Dresses',   icon: '👰' },
-      { key: 'dresses',    ar: 'فساتين سهرة',      en: 'Evening Dresses',   icon: '👗' },
-      { key: 'coats',      ar: 'المعاطف والجاكيتات', en: 'Coats & Jackets',   icon: '🧥' },
-      { key: 'sets',       ar: 'الأطقم والبدلات',   en: 'Sets & Suits',      icon: '🛍️' },
-      { key: 'tops',       ar: 'البلوزات والتوبات',  en: 'Tops & Blouses',    icon: '👚' },
-      { key: 'skirts',     ar: 'التنانير',          en: 'Skirts',            icon: '👗' },
-      { key: 'loungewear', ar: 'ملابس النوم',       en: 'Loungewear',        icon: '🩳' },
-      { key: 'shoes',      ar: 'الأحذية والبوتات',  en: 'Shoes & Boots',     icon: '👠' },
-      { key: 'bags',       ar: 'الحقائب',           en: 'Bags',              icon: '👜' },
-      { key: 'jewelry',    ar: 'المجوهرات',         en: 'Jewelry',           icon: '💍' },
-      { key: 'watches',    ar: 'الساعات',           en: 'Watches',           icon: '⌚' },
-      { key: 'perfumes',   ar: 'العطور',            en: 'Perfumes',          icon: '🌸' }
+      { key: 'wedding',    ar: 'فساتين الزفاف',     en: 'Wedding Dresses',   icon: '👰', img: 'images/cats/wedding.jpeg' },
+      { key: 'dresses',    ar: 'فساتين سهرة',      en: 'Evening Dresses',   icon: '👗', img: 'images/cats/dresses.jpeg' },
+      { key: 'coats',      ar: 'المعاطف والجاكيتات', en: 'Coats & Jackets',   icon: '🧥', img: 'images/cats/coats.jpeg' },
+      { key: 'sets',       ar: 'الأطقم والبدلات',   en: 'Sets & Suits',      icon: '🛍️', img: 'images/cats/sets.jpeg' },
+      { key: 'tops',       ar: 'البلوزات والتوبات',  en: 'Tops & Blouses',    icon: '👚', img: 'images/cats/tops.jpeg' },
+      { key: 'skirts',     ar: 'التنانير',          en: 'Skirts',            icon: '👗', img: 'images/cats/skirts.jpeg' },
+      { key: 'loungewear', ar: 'ملابس النوم',       en: 'Loungewear',        icon: '🩳', img: 'images/cats/loungewear.jpeg' },
+      { key: 'shoes',      ar: 'الأحذية والبوتات',  en: 'Shoes & Boots',     icon: '👠', img: 'images/cats/shoes.jpeg' },
+      { key: 'bags',       ar: 'الحقائب',           en: 'Bags',              icon: '👜', img: 'images/cats/bags.jpeg' },
+      { key: 'jewelry',    ar: 'المجوهرات',         en: 'Jewelry',           icon: '💍', img: 'images/cats/jewelry.jpeg' },
+      { key: 'watches',    ar: 'الساعات',           en: 'Watches',           icon: '⌚', img: 'images/cats/watches.jpeg' },
+      { key: 'perfumes',   ar: 'العطور',            en: 'Perfumes',          icon: '🌸', img: 'images/cats/perfumes.jpeg' }
     ];
 
     function renderCategories() {
@@ -158,7 +145,7 @@
         const title = currentLang === 'ar' ? cat.ar : cat.en;
         grid.innerHTML += `
           <a href="index.html?cat=${cat.key}" class="cat-card">
-            <div class="icon-wrap"><img src="images/cats/${cat.key}.jpg" alt="${title}" loading="lazy" onerror="imgFail(this,'${cat.key}')"></div>
+            <div class="icon-wrap"><img src="${cat.img}" alt="${title}" loading="lazy" onerror="imgFail(this,'${cat.key}')"></div>
             <div class="label">${title}</div>
           </a>
         `;
@@ -172,7 +159,7 @@
         desc_ar: "اكتشفي كيف تختارين المقاس الصحيح، وتتجنبين أخطاء الشراء الشائعة، مع مجموعة مختارة بعناية من أجمل الفساتين.",
         desc_en: "Discover how to choose the right size, avoid common buying mistakes, with a carefully curated selection of the most beautiful dresses.",
         icon: '👗',
-        image: "images/cats/dresses.jpg",
+        image: "images/cats/dresses.jpeg",
         link: "blog/shein-buying-guide.html"
       }
     ];
