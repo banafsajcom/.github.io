@@ -7,28 +7,51 @@
   <meta name="description" content="مجلة بنفسج: تصفحي جميع أقسام الأزياء، الفساتين، العطور، والمقالات الحصرية.">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --primary: #6B2D7B; --primary-dark: #4A1C55; --bg: #F8F5FA; --text: #2D1B36; --border: #E8DFF0; }
+    :root {
+      --primary: #6B2D7B;
+      --primary-dark: #4A1C55;
+      --primary-light: #f3e5f5;
+      --bg: #F8F5FA;
+      --text: #2D1B36;
+      --border: #E8DFF0;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
-    header { background: var(--primary-dark); color: #fff; padding: 1rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    header a { color: #fff; text-decoration: none; font-weight: bold; font-size: 1rem; }
-    .btn-lang { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 0.4rem 1rem; border-radius: 50px; cursor: pointer; font-family: inherit; font-weight: bold; }
-    .container { max-width: 1000px; margin: 40px auto; padding: 0 20px 60px; }
-    .section-title { color: var(--primary); font-size: 1.8rem; margin: 40px 0 20px; border-bottom: 3px solid var(--primary); padding-bottom: 10px; }
     
-    /* تنسيق شبكة الأقسام */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
-    .category-card { background: #fff; border-radius: 12px; padding: 15px; text-align: center; text-decoration: none; color: var(--primary-dark); font-weight: bold; border: 1px solid var(--border); transition: 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; height: 80px; }
-    .category-card:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
+    header { background: var(--primary-dark); color: #fff; padding: 0.9rem 1.2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.15); }
+    header a { color: #fff; text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+    .btn-lang { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 0.4rem 1.1rem; border-radius: 50px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.9rem; }
 
-    /* تنسيق شبكة المقالات */
-    .article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    .article-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border); }
-    .article-card img { width: 100%; height: 200px; object-fit: cover; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 30px 18px 70px; }
+    
+    .hero { text-align: center; margin-bottom: 40px; }
+    .hero h1 { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+    .hero p { color: #666; font-size: 1.1rem; max-width: 500px; margin: 0 auto; }
+
+    .section-title { color: var(--primary); font-size: 1.6rem; margin: 45px 0 22px; padding-bottom: 10px; border-bottom: 3px solid var(--primary); display: inline-block; }
+
+    /* Categories */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+    .cat-card { background: #fff; border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--primary-dark); border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(0,0,0,0.05); transition: 0.3s; display: flex; flex-direction: column; align-items: center; }
+    .cat-card:hover { transform: translateY(-5px); box-shadow: 0 8px 22px rgba(107,45,123,0.18); }
+    .cat-card .icon-wrap { width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; background: linear-gradient(135deg, #f3e5f5, #e8d5f0); }
+    .cat-card .label { padding: 14px 8px; text-align: center; font-weight: 700; font-size: 0.95rem; line-height: 1.35; width: 100%; }
+
+    /* Articles */
+    .article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+    .article-card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid var(--border); transition: 0.3s; }
+    .article-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(107,45,123,0.12); }
+    .article-card .art-img { width: 100%; height: 180px; background: linear-gradient(135deg, #6B2D7B, #9b59b6); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
     .article-card .body { padding: 20px; }
-    .article-card h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.1rem; }
-    .article-card p { font-size: 0.9rem; color: #555; margin-bottom: 15px; }
-    .article-card .btn { display: block; text-align: center; background: var(--primary); color: #fff; text-decoration: none; padding: 10px; border-radius: 50px; font-weight: bold; font-size: 0.9rem; }
+    .article-card h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.15rem; line-height: 1.4; }
+    .article-card p { font-size: 0.95rem; color: #666; margin-bottom: 18px; line-height: 1.7; }
+    .article-card .btn { display: block; text-align: center; background: var(--primary); color: #fff; text-decoration: none; padding: 12px; border-radius: 50px; font-weight: 700; font-size: 0.95rem; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.6rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .cat-card .icon-wrap { height: 100px; font-size: 2.6rem; }
+    }
   </style>
 </head>
 <body>
@@ -38,91 +61,89 @@
   </header>
 
   <div class="container">
-    <h1 style="text-align: center; color: var(--primary);" data-ar="مجلة بنفسج 💜" data-en="Banafsaj Magazine 💜">مجلة بنفسج 💜</h1>
-    <p style="text-align: center; color: #666; margin-bottom: 30px;" data-ar="دليلك الشامل لجميع الأقسام والمقالات في مكان واحد." data-en="Your complete guide to all categories and articles in one place.">دليلك الشامل لجميع الأقسام والمقالات في مكان واحد.</p>
+    <div class="hero">
+      <h1 data-ar="مجلة بنفسج 💜" data-en="Banafsaj Magazine 💜">مجلة بنفسج 💜</h1>
+      <p data-ar="دليلك الشامل لجميع الأقسام والمقالات في مكان واحد" data-en="Your complete guide to all categories and articles in one place">دليلك الشامل لجميع الأقسام والمقالات في مكان واحد</p>
+    </div>
 
-    <!-- قسم تصفح الأقسام -->
     <h2 class="section-title" data-ar="تصفحي الأقسام" data-en="Browse Categories">تصفحي الأقسام</h2>
-    <div class="grid" id="categoriesGrid"></div>
+    <div class="cat-grid" id="categoriesGrid"></div>
 
-    <!-- قسم المقالات -->
     <h2 class="section-title" data-ar="مقالات ونصائح" data-en="Articles & Tips">مقالات ونصائح</h2>
     <div class="article-grid" id="articlesGrid"></div>
   </div>
 
-  <script src="products.js"></script>
   <script>
-    // ========== 1. نظام اللغة (نفس نظام دليل الشراء) ==========
     let currentLang = 'ar';
 
     function toggleLang() {
       currentLang = currentLang === 'ar' ? 'en' : 'ar';
       const isAr = currentLang === 'ar';
-
       document.documentElement.setAttribute('lang', isAr ? 'ar' : 'en');
       document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
       document.getElementById('langBtn').textContent = isAr ? 'English' : 'العربية';
-
-      // تبديل كل العناصر التي تحتوي data-ar / data-en
       document.querySelectorAll('[data-ar]').forEach(el => {
         el.innerHTML = isAr ? el.dataset.ar : el.dataset.en;
       });
-
-      // إعادة رسم الأقسام والمقالات
       renderCategories();
       renderArticles();
     }
 
-    // ========== 2. الأقسام ==========
-    const categories = {
-      wedding:   { ar: '👰 فساتين الزفاف',     en: '👰 Wedding Dresses' },
-      dresses:   { ar: '👗 فساتين سهرة',      en: '👗 Evening Dresses' },
-      coats:     { ar: '🧥 المعاطف والجاكيتات', en: '🧥 Coats & Jackets' },
-      sets:      { ar: '🛍️ الأطقم والبدلات',   en: '🛍️ Sets & Suits' },
-      tops:      { ar: '👚 البلوزات والتوبات',  en: '👚 Tops & Blouses' },
-      skirts:    { ar: '👗 التنانير',          en: '👗 Skirts' },
-      loungewear:{ ar: '🩳 ملابس النوم',       en: '🩳 Loungewear' },
-      shoes:     { ar: '👠 الأحذية والبوتات',  en: '👠 Shoes & Boots' },
-      bags:      { ar: '👜 الحقائب',           en: '👜 Bags' },
-      jewelry:   { ar: '💍 المجوهرات',         en: '💍 Jewelry' },
-      watches:   { ar: '⌚ الساعات',           en: '⌚ Watches' },
-      perfumes:  { ar: '🌸 العطور',            en: '🌸 Perfumes' }
-    };
+    // أيقونات إيموجي ثابتة (تظهر دائماً بدون إنترنت خارجي)
+    const categories = [
+      { key: 'wedding',    ar: 'فساتين الزفاف',     en: 'Wedding Dresses',   icon: '👰' },
+      { key: 'dresses',    ar: 'فساتين سهرة',      en: 'Evening Dresses',   icon: '👗' },
+      { key: 'coats',      ar: 'المعاطف والجاكيتات', en: 'Coats & Jackets',   icon: '🧥' },
+      { key: 'sets',       ar: 'الأطقم والبدلات',   en: 'Sets & Suits',      icon: '🛍️' },
+      { key: 'tops',       ar: 'البلوزات والتوبات',  en: 'Tops & Blouses',    icon: '👚' },
+      { key: 'skirts',     ar: 'التنانير',          en: 'Skirts',            icon: '👗' },
+      { key: 'loungewear', ar: 'ملابس النوم',       en: 'Loungewear',        icon: '🩳' },
+      { key: 'shoes',      ar: 'الأحذية والبوتات',  en: 'Shoes & Boots',     icon: '👠' },
+      { key: 'bags',       ar: 'الحقائب',           en: 'Bags',              icon: '👜' },
+      { key: 'jewelry',    ar: 'المجوهرات',         en: 'Jewelry',           icon: '💍' },
+      { key: 'watches',    ar: 'الساعات',           en: 'Watches',           icon: '⌚' },
+      { key: 'perfumes',   ar: 'العطور',            en: 'Perfumes',          icon: '🌸' }
+    ];
+
+    // تصحيح أيقونة التنانير
+    categories[5].icon = '👗';
 
     function renderCategories() {
-      const catGrid = document.getElementById('categoriesGrid');
-      catGrid.innerHTML = '';
-      for (const [key, titles] of Object.entries(categories)) {
-        const title = currentLang === 'ar' ? titles.ar : titles.en;
-        catGrid.innerHTML += `<a href="index.html?cat=${key}" class="category-card">${title}</a>`;
-      }
+      const grid = document.getElementById('categoriesGrid');
+      grid.innerHTML = '';
+      categories.forEach(cat => {
+        const title = currentLang === 'ar' ? cat.ar : cat.en;
+        grid.innerHTML += `
+          <a href="index.html?cat=${cat.key}" class="cat-card">
+            <div class="icon-wrap">${cat.icon}</div>
+            <div class="label">${title}</div>
+          </a>
+        `;
+      });
     }
 
-    // ========== 3. المقالات ==========
     const articles = [
       {
         title_ar: "دليل الشراء من شي إن: كيف تختارين فستان السهرة؟",
         title_en: "Shein Buying Guide: How to Choose the Perfect Evening Dress?",
-        desc_ar: "اكتشفي كيف تختارين المقاس الصحيح، وتتجنبين أخطاء الشراء، مع مجموعة مختارة من الفساتين.",
-        desc_en: "Discover how to choose the right size, avoid common buying mistakes, with a curated selection of dresses.",
-        image: "https://img.ltwebstatic.com/v4/j/pi/2025/06/25/75/1750853143dabf5cb55a208767c3ec8f96f39eea96_thumbnail_405x552.jpg",
+        desc_ar: "اكتشفي كيف تختارين المقاس الصحيح، وتتجنبين أخطاء الشراء الشائعة، مع مجموعة مختارة بعناية من أجمل الفساتين.",
+        desc_en: "Discover how to choose the right size, avoid common buying mistakes, with a carefully curated selection of the most beautiful dresses.",
+        icon: '👗',
         link: "blog/shein-buying-guide.html"
       }
-      // لإضافة مقال جديد، انسخ الكائن أعلاه وضع فاصلة قبله
     ];
 
     function renderArticles() {
-      const artGrid = document.getElementById('articlesGrid');
-      artGrid.innerHTML = '';
+      const grid = document.getElementById('articlesGrid');
+      grid.innerHTML = '';
       const btnText = currentLang === 'ar' ? 'اقرئي المقال' : 'Read Article';
 
       articles.forEach(art => {
         const title = currentLang === 'ar' ? art.title_ar : art.title_en;
         const desc  = currentLang === 'ar' ? art.desc_ar  : art.desc_en;
-
-        artGrid.innerHTML += `
+        grid.innerHTML += `
           <div class="article-card">
-            <img src="${art.image}" alt="${title}">
+            <div class="art-img">${art.icon}</div>
             <div class="body">
               <h3>${title}</h3>
               <p>${desc}</p>
@@ -133,7 +154,6 @@
       });
     }
 
-    // ========== 4. التشغيل عند فتح الصفحة ==========
     document.addEventListener('DOMContentLoaded', () => {
       renderCategories();
       renderArticles();
