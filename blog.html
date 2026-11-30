@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>مجلة بنفسج | نصائح الموضة والأزياء</title>
-  <meta name="description" content="مجلة بنفسج: دليلك الشامل لأحدث صيحات الموضة، نصائح الشراء من شي إن، واختيار الفساتين والإكسسوارات.">
+  <title>مجلة بنفسج | دليل الأقسام والمقالات</title>
+  <meta name="description" content="مجلة بنفسج: تصفحي جميع أقسام الأزياء، الفساتين، العطور، والمقالات الحصرية.">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root { --primary: #6B2D7B; --primary-dark: #4A1C55; --bg: #F8F5FA; --text: #2D1B36; --border: #E8DFF0; }
@@ -13,17 +13,21 @@
     header { background: var(--primary-dark); color: #fff; padding: 1rem; text-align: center; }
     header a { color: #fff; text-decoration: none; font-weight: bold; font-size: 1.1rem; }
     .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
-    .page-title { text-align: center; color: var(--primary); font-size: 2rem; margin-bottom: 10px; }
-    .page-subtitle { text-align: center; color: #666; margin-bottom: 40px; }
-    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
-    .blog-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border); display: flex; flex-direction: column; transition: transform 0.3s; }
-    .blog-card:hover { transform: translateY(-5px); }
-    .blog-card img { width: 100%; height: 200px; object-fit: cover; }
-    .blog-card .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
-    .blog-card h2 { font-size: 1.2rem; color: var(--primary-dark); margin-bottom: 10px; }
-    .blog-card p { font-size: 0.95rem; color: #555; margin-bottom: 20px; flex: 1; }
-    .blog-card .btn { display: block; text-align: center; background: var(--primary); color: #fff; text-decoration: none; padding: 10px; border-radius: 50px; font-weight: bold; transition: 0.3s; }
-    .blog-card .btn:hover { background: var(--primary-dark); }
+    .section-title { color: var(--primary); font-size: 1.8rem; margin: 40px 0 20px; border-bottom: 3px solid var(--primary); padding-bottom: 10px; }
+    
+    /* تنسيق شبكة الأقسام */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+    .category-card { background: #fff; border-radius: 12px; padding: 15px; text-align: center; text-decoration: none; color: var(--primary-dark); font-weight: bold; border: 1px solid var(--border); transition: 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; height: 80px; }
+    .category-card:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
+
+    /* تنسيق شبكة المقالات */
+    .article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .article-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+    .article-card img { width: 100%; height: 200px; object-fit: cover; }
+    .article-card .body { padding: 20px; }
+    .article-card h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.1rem; }
+    .article-card p { font-size: 0.9rem; color: #555; margin-bottom: 15px; }
+    .article-card .btn { display: block; text-align: center; background: var(--primary); color: #fff; text-decoration: none; padding: 10px; border-radius: 50px; font-weight: bold; font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -32,32 +36,66 @@
   </header>
 
   <div class="container">
-    <h1 class="page-title">مجلة بنفسج 💜</h1>
-    <p class="page-subtitle">دليلك الشامل للأناقة، نصائح الشراء، وأفضل اختيارات الموضة.</p>
+    <h1 style="text-align: center; color: var(--primary);">مجلة بنفسج 💜</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;">دليلك الشامل لجميع الأقسام والمقالات في مكان واحد.</p>
 
-    <div class="blog-grid">
-      
-      <!-- المقال الأول -->
-      <div class="blog-card">
-        <img src="https://img.ltwebstatic.com/v4/j/pi/2025/06/25/75/1750853143dabf5cb55a208767c3ec8f96f39eea96_thumbnail_405x552.jpg" alt="دليل الشراء">
-        <div class="body">
-          <h2>دليل الشراء من شي إن: كيف تختارين فستان السهرة؟</h2>
-          <p>دليل شامل لاختيار فساتين السهرة من Shein. اكتشفي كيف تختارين المقاس الصحيح وتتجنبين أخطاء الشراء.</p>
-          <a href="blog/shein-buying-guide.html" class="btn">اقرئي المقال</a>
-        </div>
-      </div>
+    <!-- قسم تصفح الأقسام (يُبنى تلقائياً) -->
+    <h2 class="section-title">تصفحي الأقسام</h2>
+    <div class="grid" id="categoriesGrid"></div>
 
-      <!-- مساحة لمقالاتك القادمة (يمكنك نسخ هذا الكارت وتغيير بياناته لاحقاً) -->
-      <div class="blog-card">
-        <img src="https://img.ltwebstatic.com/v4/j/spmp/2026/09/24/54/1790240659d3c3a0b9462ee39fb071828a5ae6aadd.webp" alt="فساتين الزفاف">
-        <div class="body">
-          <h2>أجمل فساتين الزفاف من شي إن لعام 2026</h2>
-          <p>مجموعة مختارة من فساتين الزفاف التي تجمع بين الفخامة والسعر المناسب.. قريباً.</p>
-          <a href="#" class="btn" style="background:#aaa; cursor:not-allowed;">قريباً</a>
-        </div>
-      </div>
-
-    </div>
+    <!-- قسم المقالات (يمكنك إضافة مقالات جديدة هنا بسهولة) -->
+    <h2 class="section-title">مقالات ونصائح</h2>
+    <div class="article-grid" id="articlesGrid"></div>
   </div>
+
+  <!-- استدعاء ملف المنتجات لمعرفة الأقسام الموجودة -->
+  <script src="products.js"></script>
+  <script>
+    // 1. إعدادات الأقسام (تتحدث تلقائياً إذا أضفت قسماً جديداً في index)
+    const categories = {
+      wedding:   '👰 فساتين الزفاف',
+      dresses:   '👗 فساتين سهرة',
+      coats:     '🧥 المعاطف والجاكيتات',
+      sets:      '🛍️ الأطقم والبدلات',
+      tops:      '👚 البلوزات والتوبات',
+      skirts:    '👗 التنانير',
+      loungewear:'🩳 ملابس النوم',
+      shoes:     '👠 الأحذية والبوتات',
+      bags:      '👜 الحقائب',
+      jewelry:   '💍 المجوهرات',
+      watches:   '⌚ الساعات',
+      perfumes:  '🌸 العطور'
+    };
+
+    const catGrid = document.getElementById('categoriesGrid');
+    for (const [key, title] of Object.entries(categories)) {
+      catGrid.innerHTML += `<a href="index.html?cat=${key}" class="category-card">${title}</a>`;
+    }
+
+    // 2. قائمة المقالات (أضف أي مقال جديد هنا في المستقبل)
+    const articles = [
+      {
+        title: "دليل الشراء من شي إن: كيف تختارين فستان السهرة؟",
+        desc: "اكتشفي كيف تختارين المقاس الصحيح، وتتجنبين أخطاء الشراء، مع مجموعة مختارة من الفساتين.",
+        image: "https://img.ltwebstatic.com/v4/j/pi/2025/06/25/75/1750853143dabf5cb55a208767c3ec8f96f39eea96_thumbnail_405x552.jpg",
+        link: "blog/shein-buying-guide.html"
+      }
+      // لإضافة مقال جديد، انسخ الكود من { إلى } وضع فاصلة قبله، وغير البيانات
+    ];
+
+    const artGrid = document.getElementById('articlesGrid');
+    articles.forEach(art => {
+      artGrid.innerHTML += `
+        <div class="article-card">
+          <img src="${art.image}" alt="${art.title}">
+          <div class="body">
+            <h3>${art.title}</h3>
+            <p>${art.desc}</p>
+            <a href="${art.link}" class="btn">اقرئي المقال</a>
+          </div>
+        </div>
+      `;
+    });
+  </script>
 </body>
 </html>
