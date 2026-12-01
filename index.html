@@ -385,7 +385,29 @@ if (text.includes('طقم') || en.includes('set') || en.includes('2pcs') || en.i
   perfumes:  { ar: '🌸 العطور',                  en: '🌸 Perfumes' },
   other:     { ar: '✨ منتجات أخرى',             en: '✨ Other Products' }
 };
+const REPORT_KEY = 'ضع_المفتاح_هنا';
 
+function reportBroken(id, btn) {
+  const ar = currentLang === 'ar';
+  try { if (localStorage.getItem('rep_' + id)) { btn.textContent = ar ? '✓ شكراً' : '✓ Thanks'; return; } } catch (e) {}
+  const p = myProducts.find(x => String(x.id) === String(id)) || {};
+  btn.disabled = true;
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: REPORT_KEY,
+      subject: 'رابط لا يعمل - بنفسج',
+      from_name: 'Banafsaj',
+      message: 'ID: ' + p.id + '\n' + (p.name_ar || p.name_en || '') + '\n' + (p.url || '')
+    })
+  }).then(r => r.json()).then(d => {
+    if (d.success) {
+      btn.textContent = ar ? '✓ شكراً لبلاغك' : '✓ Thanks for reporting';
+      try { localStorage.setItem('rep_' + id, '1'); } catch (e) {}
+    } else { btn.disabled = false; btn.textContent = ar ? 'تعذر الإرسال' : 'Failed to send'; }
+  }).catch(() => { btn.disabled = false; btn.textContent = ar ? 'تعذر الإرسال' : 'Failed to send'; });
+}
 // 1. دالة مساعدة لإنشاء كارت المنتج (لتجنب تكرار الكود وإحداث أخطاء)
 function createProductCard(p) {
   let finalUrl = p.url || p.affiliateUrl || '#';
@@ -395,6 +417,7 @@ function createProductCard(p) {
   
   const displayName = currentLang === 'ar' ? (p.name_ar || p.name_en) : (p.name_en || p.name_ar);
   const buyBtnText  = currentLang === 'ar' ? 'اشترِ من Shein' : 'Buy on Shein';
+  const reportText = currentLang === 'ar' ? 'أبلغ عن رابط لا يعمل' : 'Report broken link';
   const v = Number(p.price) || 0;
   const note = currentLang === 'ar' ? 'السعر الحقيقي على الموقع الرسمي' : 'Actual price on official site';
   const priceText = v > 0 
