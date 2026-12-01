@@ -385,7 +385,7 @@ if (text.includes('طقم') || en.includes('set') || en.includes('2pcs') || en.i
   perfumes:  { ar: '🌸 العطور',                  en: '🌸 Perfumes' },
   other:     { ar: '✨ منتجات أخرى',             en: '✨ Other Products' }
 };
-const REPORT_KEY = 'ضع_المفتاح_هنا';
+const REPORT_KEY = 'b4b20d39-ba5d-4649-a2a0-5112f2488b14';
 
 function reportBroken(id, btn) {
   const ar = currentLang === 'ar';
@@ -410,6 +410,7 @@ function reportBroken(id, btn) {
 }
 // 1. دالة مساعدة لإنشاء كارت المنتج (لتجنب تكرار الكود وإحداث أخطاء)
 function createProductCard(p) {
+  if (p.status === 'dead') return '';
   let finalUrl = p.url || p.affiliateUrl || '#';
   if (finalUrl !== '#' && !finalUrl.includes(AFFILIATE_TRACKING)) {
     finalUrl += (finalUrl.includes('?') ? '&' : '?') + AFFILIATE_TRACKING;
@@ -432,6 +433,7 @@ function createProductCard(p) {
         <div class="product-footer" style="flex-direction:column;align-items:stretch;gap:10px;margin-top:auto;">
           <div class="product-price" style="text-align:center;font-size:1.1rem;">${priceText}</div>
           <a href="${finalUrl}" target="_blank" rel="sponsored noopener" class="btn-add" style="text-decoration:none;text-align:center;width:100%;display:block;box-sizing:border-box;padding:0.6rem;border-radius:50px;font-weight:bold;">${buyBtnText}</a>
+          <button type="button" onclick="reportBroken('${p.id}', this)" style="background:none;border:0;color:#4A3A52;opacity:.7;font-size:.72rem;text-decoration:underline;cursor:pointer;padding:0;">${reportText}</button>
         </div>
       </div>
     </div>`;
