@@ -255,15 +255,12 @@
   </div>
 </footer>
 
+<script src="site-config.js"></script>
+<script src="categories.js"></script>
 <script src="products.js"></script>
 <script>
-  // ===== انسخ القيمتين التاليتين من index.html (نفس القيمتين) =====
-  const AFFILIATE_TRACKING = 'ismg_ol=FgiHU90Jmtk_01_KOC-C';
-  const REPORT_KEY = 'b4b20d39-ba5d-4649-a2a0-5112f2488b14';
-
-  // ===== تحديد منتجات هذا القسم (عدّل الكلمات إن أردت) =====
-  const INCLUDE = /\bset\b|sets|suit|two piece|2 piece|2pcs|co-ord|matching|طقم|أطقم|بدلة|قطعتين/i;
-  const EXCLUDE = /wedding|bridal|bikini|pajama|زفاف|بيجامة/i;
+  // الأقسام المعروضة في هذه الصفحة (مفاتيح من categories.js)
+  const PAGE_CATS = ['sets'];
   const PAGE_SIZE = 24;
 
   const T = {
@@ -287,11 +284,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const all = (typeof myProducts !== 'undefined' && Array.isArray(myProducts)) ? myProducts : [];
-  const items = all.filter((p) => {
-    if (!p || p.status === 'dead') return false;
-    const text = (p.name_ar || '') + ' ' + (p.name_en || '');
-    return INCLUDE.test(text) && !EXCLUDE.test(text);
-  });
+  const items = all.filter((p) => p && p.status !== 'dead' && PAGE_CATS.indexOf(getCategory(p)) > -1);
 
   const grid = document.getElementById('grid');
   const moreBtn = document.getElementById('more');
