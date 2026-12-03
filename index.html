@@ -681,3 +681,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000); 
   });
 </script>
+  <script>
+  // يخفي السهم عند الوصول لآخر الأقسام أو عندما تتسع كلها على الشاشة
+  (function () {
+    var n = document.querySelector('.nav-menu');
+    if (!n) return;
+    function update() {
+      var max = n.scrollWidth - n.clientWidth;
+      n.classList.toggle('no-more', max <= 4 || Math.abs(n.scrollLeft) >= max - 4);
+    }
+    n.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+  })();
+</script>
