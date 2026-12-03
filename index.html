@@ -74,24 +74,23 @@ html[lang="ar"] .lang-en { display: none; }
 }
     /* تنسيق القائمة العلوية كمربعات أنيقة */
 .nav-menu {
-  display: flex;
-  gap: 12px; /* المسافة بين المربعات */
-  flex-wrap: wrap;
-  justify-content: center;
-  width: 100%;
-  margin-top: 15px;
-  padding-bottom: 5px;
+    display: flex;
+    gap: 8px; /* تقليل المسافة بين المربعات */
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px; /* تقليل المسافة العلوية */
 }
 .nav-menu a {
-  color: #fff;
-  text-decoration: none;
-  padding: 6px 18px; /* الحشوة الداخلية (الطول والعرض) */
-  background: rgba(255, 255, 255, 0.15); /* لون خلفية شفاف */
-  border: 1px solid rgba(255, 255, 255, 0.3); /* إطار خفيف */
-  border-radius: 50px; /* جعل الحواف دائرية (شكل كبسولة) */
-  font-weight: bold;
-  font-size: 14px;
-  transition: all 0.3s ease; /* حركة ناعمة عند التمرير */
+    color: #fff;
+    text-decoration: none;
+    padding: 4px 12px; /* تصغير حجم المربع */
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 13px; /* تصغير الخط */
+    transition: all 0.3s ease;
 }
 /* تأثير عند تمرير الماوس فوق المربع (على الكمبيوتر) */
 .nav-menu a:hover {
