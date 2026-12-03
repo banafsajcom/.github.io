@@ -15,7 +15,14 @@ html[lang="ar"] .lang-en { display: none; }
     :root { --primary: #6B2D7B; --primary-dark: #4A1C55; --bg: #F8F5FA; --card: #FFF; --text: #2D1B36; --border: #E8DFF0; --radius: 16px; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--primary-dark); color: #fff; padding: 1rem; position: sticky; top: 0; z-index: 1000; }
+   header { 
+    background: var(--primary-dark); 
+    color: #fff; 
+    padding: 0.5rem 1rem; /* تقليل الحواف من 1rem إلى 0.5rem */
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+}
     .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
     .logo { font-size: 1.5rem; font-weight: 800; color: #fff; text-decoration: none; font-family: 'Cairo', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
     .search-box { flex: 1; min-width: 200px; display: flex; }
