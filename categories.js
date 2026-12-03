@@ -25,6 +25,9 @@ function getCategory(p) {
   const en = (p.name_en || '').toLowerCase();
   const text = ar + ' ' + en;
 
+  // إن ذُكرت قطعة ملابس في الاسم فلا يُعتبر المنتج مجوهرات حتى لو ذُكرت معه أقراط (مثل: Top & Earrings)
+  const clothingHint = /\b(top|blouse|shirt|sweater|dress|skirt|cardigan|jumpsuit|pants|trousers|coat|jacket|hoodie)\b/.test(en) || text.includes('بلوزة') || text.includes('قميص') || text.includes('فستان') || text.includes('تنورة') || text.includes('سويتر') || text.includes('توب') || text.includes('بنطلون');
+
   // 1. العطور (أولوية قصوى)
   if (text.includes('عطر') || text.includes('برفان') || text.includes('بخور') || en.includes('perfume') || en.includes('fragrance') || en.includes('parfum') || en.includes('cologne') || text.includes('eau de')) {
     return 'perfumes';
@@ -54,7 +57,7 @@ function getCategory(p) {
 
   // 5. الأطقم (مع التقاط أطقم المجوهرات)
   if (text.includes('طقم') || en.includes('set') || en.includes('2pcs') || en.includes('2 pieces') || en.includes('two piece')) {
-    if (text.includes('مجوهرات') || text.includes('خاتم') || text.includes('خواتم') || text.includes('عقد') || text.includes('قلادة') || text.includes('سلسلة') || text.includes('سوار') || en.includes('jewelry') || en.includes('ring') || en.includes('necklace') || en.includes('bracelet')) {
+    if (!clothingHint && (text.includes('مجوهرات') || text.includes('خاتم') || text.includes('خواتم') || text.includes('عقد') || text.includes('قلادة') || text.includes('سلسلة') || text.includes('سوار') || en.includes('jewelry') || /\brings?\b/.test(en) || en.includes('necklace') || en.includes('bracelet'))) {
       return 'jewelry';
     }
     if (text.includes('فستان') || en.includes('dress')) {
@@ -64,7 +67,7 @@ function getCategory(p) {
   }
 
   // 6. المجوهرات والساعات
-  if (text.includes('مجوهرات') || text.includes('خاتم') || text.includes('عقد') || text.includes('قلادة') || text.includes('أقراط') || text.includes('اقراط') || en.includes('jewelry') || en.includes('necklace') || en.includes('bracelet') || en.includes('earring') || /\bring\b/.test(en)) {
+  if (!clothingHint && (text.includes('مجوهرات') || text.includes('خاتم') || text.includes('عقد') || text.includes('قلادة') || text.includes('أقراط') || text.includes('اقراط') || en.includes('jewelry') || en.includes('necklace') || en.includes('bracelet') || en.includes('earring') || /\bring\b/.test(en))) {
     return 'jewelry';
   }
   if (text.includes('ساعة') || en.includes('watch')) {
