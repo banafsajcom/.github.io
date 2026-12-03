@@ -165,6 +165,38 @@ section[style*="margin:2rem auto 0"] h2 { font-size: 1rem !important; margin-bot
 .sf-contact { font-size: .75rem; margin-bottom: .2rem; }
 .site-footer .sf-contact a { color: #fff; text-decoration: underline; }
 .sf-copy { font-size: .7rem; color: #D1C4E9; }
+    /* ===== جوال: عمودان ===== */
+@media (max-width: 600px) {
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .5rem !important; }
+  .product-img { height: 190px; }
+  .product-body { padding: .5rem; }
+  .product-title { font-size: .78rem; height: 2.5rem; }
+  .product-price { font-size: .9rem !important; }
+  .product-price small { font-size: .6rem !important; }
+  .product-card .btn-add { padding: .35rem !important; font-size: .78rem; }
+}
+
+/* ===== سهم يدل على وجود أقسام أخرى ===== */
+.nav-menu::after {
+  content: '‹';
+  flex: 0 0 auto;
+  position: sticky;
+  inset-inline-end: 0;
+  width: 38px;
+  margin-inline-start: -4px;
+  display: flex; align-items: center; justify-content: flex-start;
+  padding-inline-start: 6px;
+  font-size: 22px; font-weight: 800; line-height: 1; color: #fff;
+  background: linear-gradient(to right, #4A1C55 55%, rgba(74,28,85,0));
+  pointer-events: none;
+}
+html[dir="ltr"] .nav-menu::after {
+  content: '›';
+  justify-content: flex-end;
+  padding-inline-start: 0; padding-inline-end: 6px;
+  background: linear-gradient(to left, #4A1C55 55%, rgba(74,28,85,0));
+}
+.nav-menu.no-more::after { display: none; }
   </style>
 </head>
 <body>
