@@ -599,16 +599,24 @@ function renderProducts() {
       html += `<h2 style="grid-column:1/-1;color:#4A1C55;font-size:1.45rem;font-weight:800;margin:2.2rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid #E8DFF0;">${title}</h2>`;
       catItems.forEach(p => { html += createProductCard(p); });
     }
-  } else {
-    // عرض جميع الأقسام (الصفحة الرئيسية)
+ } else {
+    // الرئيسية: أول 12 منتجاً من كل قسم، وزر لعرض الكل (البحث يعرض كل النتائج)
+    const LIMIT = 12;
+    const isSearching = search.length > 0;
     categoryOrder.forEach(cat => {
       if (!grouped[cat] || grouped[cat].length === 0) return;
-      
       const catNameObj = categoryNames[cat];
       const title = catNameObj ? (currentLang === 'ar' ? catNameObj.ar : catNameObj.en) : cat;
+      const all = grouped[cat];
+      const shown = isSearching ? all : all.slice(0, LIMIT);
 
       html += `<h2 style="grid-column:1/-1;color:#4A1C55;font-size:1.45rem;font-weight:800;margin:2.2rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid #E8DFF0;">${title}</h2>`;
-      grouped[cat].forEach(p => { html += createProductCard(p); });
+      shown.forEach(p => { html += createProductCard(p); });
+
+      if (!isSearching && all.length > LIMIT) {
+        const moreText = currentLang === 'ar' ? `عرض كل ${all.length} منتج ←` : `View all ${all.length} items →`;
+        html += `<div style="grid-column:1/-1;text-align:center;margin:.3rem 0 .6rem;"><a href="?cat=${cat}" style="display:inline-block;padding:.5rem 1.4rem;border:2px solid #6B2D7B;border-radius:50px;color:#6B2D7B;font-weight:700;text-decoration:none;">${moreText}</a></div>`;
+      }
     });
   }
   grid.innerHTML = html;
