@@ -1,6 +1,6 @@
 const myProducts = [
 
-  // ---------- فساتين زفاف (19) ----------
+  // ---------- فساتين زفاف (19) ---------
   {"id":900000400,"name_ar":"فستان زفاف كتف مفتوح بتطريز وفتحة جانبية","name_en":"Elegant Off-Shoulder Short Sleeve Wedding Dress","price":134.76,"image":"https://img.ltwebstatic.com/v4/j/spmp/2026/09/14/71/17893659638e95ec64b8c0cbf680dea5963c7388eb_thumbnail_405x552.jpg","url":"https://onelink.shein.com/62/69f0d66znwpd?ismg_ol=2WzZuAlu56t_01_KOC-C"},
   {"id":900000401,"name_ar":"فستان زفاف طويل مطرز بالخرز يدوياً","name_en":"Women's Elegant Floor-Length Applique Hand-Beaded Wedding Dress","price":124.42,"image":"https://img.ltwebstatic.com/v4/j/spmp/2026/09/16/ac/17895430669f4baf7cf638a1d69c342084b8288036_thumbnail_405x552.jpg","url":"https://onelink.shein.com/62/69f0g4qnrkor?ismg_ol=8pLJG42WF8z_01_KOC-C"},
   {"id":900000402,"name_ar":"فستان زفاف دانتيل بأكمام طويلة وقصة A","name_en":"Nordiya Elegant A-Line Wedding Dress Long Sleeve Lace Embroidery","price":219.84,"image":"https://img.ltwebstatic.com/v4/j/spmp/2025/12/13/f5/1765610363e3ccb00547fb1be57f118131ca437af2.webp","url":"https://onelink.shein.com/62/69f3mem3l9u5?ismg_ol=L0FL7O5jJd9_01_KOC-C"},
