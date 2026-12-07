@@ -2291,7 +2291,7 @@ const myProducts = [
   // --- الحقائب ---
   {
     id: 243,
-    name_ar: "أقراط فضة إسترلينية من Besthing مرصعة بمويسانايت",
+    name_ar: "أقراط فضة إسترلينية من Besthing (مرصعة بمويسانايت (مجوهرات",
     name_en:
       "Besthing 1 Pair S925 Sterling Silver 2.868CT Moissanite Trapezoid Baguette Inlaid Earrings, Luxury High-End Style For Wedding, Anniversary Wear",
     price: 42.38,
