@@ -2375,7 +2375,7 @@ const myProducts = [
   // --- العطور ---
   {
     id: 272,
-    name_ar: "تنورة تويد فاخرة بتطريز كثيف من MOTF",
+    name_ar: "تنورة بتطريز كثيف من MOTF",
     name_en:
       "MOTF PREMIUM HEAVY EMBROIDERY FRAGRANCE TWEED FASHION ELEGANT LADY EXQUISITE STYLE WOMEN'S SKIRT",
     price: 31.66,
