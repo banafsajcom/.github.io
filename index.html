@@ -408,7 +408,16 @@ function getCategory(p) {
   }
 
   // 4.5 الأزياء المحتشمة: قبل الأطقم والفساتين، بشرط ألا يكون فستان زفاف ولا إكسسوار حجاب
-  const isWeddingDress = (text.includes('فستان') || en.includes('dress') || en.includes('gown')) && (text.includes('زفاف') || en.includes('wedding') || en.includes('bridal'));
+const isWeddingGuestOrEvent =
+  /\b(wedding guest|guest.*wedding|wedding party|wedding events?|bridesmaid)\b/.test(en);
+
+const isWeddingDress =
+  !isWeddingGuestOrEvent &&
+  (text.includes('فستان') || /\b(dress|gown)\b/.test(en)) &&
+  (
+    text.includes('فستان زفاف') ||
+    /\b(bride|bridal|wedding dress|wedding gown|bridal gown)\b/.test(en)
+  );
   const jewelryHint = text.includes('مجوهرات') || text.includes('دبوس') || text.includes('بروش') || /\b(pin|pins|brooch|jewelry|necklace|earring|earrings|bracelet|ring)\b/.test(en);
   if (!isWeddingDress && !jewelryHint && (modestWordsAr.some(w => text.includes(w)) || modestRegexEn.test(en))) {
     return 'modest';
