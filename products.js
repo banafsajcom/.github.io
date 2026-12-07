@@ -585,7 +585,7 @@ const myProducts = [
   },
   {
     id: 61,
-    name_ar: "فستان زفاف أبيض دانتيل بتول بطبقتين وقصة حورية البحر",
+    name_ar: "زفاف أبيض دانتيل بتول بطبقتين وقصة حورية البحر",
     name_en:
       "Glamrae Elegant Formal Luxurious Embroidered Lace Applique Sheer Long Sleeve Strapless Corset Boning Double Layered Tulle Mermaid Tail Skirt White Fall",
     price: 61.31,
