@@ -1156,16 +1156,6 @@ const myProducts = [
     url: "https://onelink.shein.com/63/6af3zyifqwwy?ismg_ol=KSvMzGMBDpv_01_KOC-C",
   },
   {
-    id: 120,
-    name_ar: "معطف شتوي نسائي بغطاء رأس وخصر برباط",
-    name_en:
-      "MOTF WOMEN'S LONG SLEEVE DRAWSTRING WAIST PATCHWORK FUR PARKA HOODED WINTER JACKET",
-    price: 65.04,
-    image:
-      "https://img.ltwebstatic.com/v4/p/pics1/2026/12/04/c8/1796329497b8419bdeded64a4d713293468809e713.png",
-    url: "https://onelink.shein.com/63/6af41zikwy0q?ismg_ol=3Kf1jRNK5Vb_01_KOC-C",
-  },
-  {
     id: 121,
     name_ar: "فستان حورية البحر مطرز مع جاكيت وأكمام مزينة بشرابات",
     name_en:
