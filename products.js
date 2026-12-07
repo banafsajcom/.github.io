@@ -103,9 +103,9 @@ const myProducts = [
   },
   {
     id: 11,
-    name_ar: "طقم رسمي أسود من سترة وبنطال مستقيم",
+    name_ar: "طقم أسود من سترة وبنطال مستقيم",
     name_en:
-      "ATUI Studio Sharp Black Blazer Trouser Suit Set - Power Dressing From Office Corporate To After-Hours PowerSuit Outfit Party Season Fall Business Casual Elegant",
+      "ATUI Studio Sharp Black Blazer Trouser Suit Set - Power Office Corporate To After-Hours PowerSuit Outfit Party Season Fall Business Casual Elegant",
     price: 45.69,
     image:
       "https://img.ltwebstatic.com/v4/j/dps/PS202611170546/fe625c1f715c5e9de2ad3f691207e347233652b40fc2aaa068244e35acb7908e_thumbnail_405x552.jpg",
