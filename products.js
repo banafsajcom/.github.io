@@ -898,9 +898,9 @@ const myProducts = [
   {
     id: 92,
     name_ar:
-      "فستان سهرة أخضر طويل بكتف واحد وعباءة تول وتطريزات زهرية ثلاثية الأبعاد",
+      "فستان سهرة أخضر طويل بكتف واحد وتول وتطريزات زهرية ثلاثية الأبعاد",
     name_en:
-      "IBTRLY Luxury Elegant Green Beaded Sequin Patchwork Tulle Cape Sleeve 3D Floral Decor One Shoulder Full Skirt Formal Evening Gown For Party formal events Birthday Party Prom Holiday Ceremony Red Carpet Back To School Graduation Party",
+      "IBTRLY Luxury Elegant Green Beaded Sequin Patchwork Cape Sleeve 3D Floral Decor One Shoulder Full Skirt Formal Evening Gown For Party formal events Birthday Party Prom Holiday Ceremony Red Carpet Back To School Graduation Party",
     price: 80.15,
     image:
       "https://img.ltwebstatic.com/v4/j/spmp/2026/05/29/41/17800257103948cc6cbc8e3168d55a6ee622d4dd04_thumbnail_405x552.jpg",
