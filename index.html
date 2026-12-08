@@ -544,7 +544,9 @@ function reportBroken(id, btn) {
 function createProductCard(p) {
   if (p.status === 'dead') return '';
   let finalUrl = p.url || p.affiliateUrl || '#';
-   if (finalUrl !== '#' && !finalUrl.includes(AFFILIATE_TRACKING)) {
+  
+  // السطر المعدل (يفحص وجود أي ismg_ol)
+  if (finalUrl !== '#' && !/[?&]ismg_ol=/.test(finalUrl)) {
     finalUrl += (finalUrl.includes('?') ? '&' : '?') + AFFILIATE_TRACKING;
   }
   
