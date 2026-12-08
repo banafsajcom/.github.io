@@ -221,6 +221,55 @@ html[dir="ltr"] .nav-menu::after {
   background: linear-gradient(to left, #4A1C55 55%, rgba(74,28,85,0));
 }
 .nav-menu.no-more::after { display: none; }
+ /* بطاقات أصغر للهاتف مع الحفاظ على وضوح النص */
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 0 6px !important;
+  }
+
+  .product-card {
+    min-width: 0 !important;
+  }
+
+  .product-img {
+    height: 125px !important;
+    object-fit: cover !important;
+  }
+
+  .product-body {
+    padding: 6px 5px !important;
+  }
+
+  .product-title {
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+    height: 2.8em !important;
+    overflow: hidden !important;
+    margin-bottom: 4px !important;
+  }
+
+  .product-price {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    margin: 3px 0 !important;
+  }
+
+  .product-price small {
+    font-size: 9px !important;
+    line-height: 1.3 !important;
+  }
+
+  .product-card .btn-add {
+    display: block !important;
+    width: 100% !important;
+    padding: 6px 3px !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+  }
+}
   </style>
 </head>
 <body>
