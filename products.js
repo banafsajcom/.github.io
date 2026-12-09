@@ -621,7 +621,7 @@ const myProducts = [
   // ========== منتجات أخرى ==========
   // ---------- منتجات أخرى — الملف القديم (3) ----------
   {"id":590,"name_ar":"روب طويل مرصع بالكريستال","name_en":"MOTF PREMIUM WOMEN'S RHINESTONE DESIGN LONG SLEEVE WAIST KNOT ELEGANT ROBE","price":35.18,"image":"https://img.ltwebstatic.com/v4/j/smartflow/2026/10/23/ef/1792759237a05de4c2baa5682ed46dac027f7d3ea5_thumbnail_405x552.jpg","url":"https://onelink.shein.com/61/6939eqrowaca?ismg_ol=7vzqpt55I48_01_KOC-C"},
-  {"id":591,"name_ar":"روب طويل يومي مطرز","name_en":"Al Najma Women's Beaded Mesh Fabric Casual Loose Daily Long Robe","price":43.72,"image":"https://img.ltwebstatic.com/v4/j/dps/PS2026101224689/6fade5c9f7fa7b3a9569f0f9be5f06acd6e7e3c5f26ca57b8b4816e7cef693f9_thumbnail_405x552.jpg","url":"https://onelink.shein.com/61/693ai5ewx55k?ismg_ol=GMMyIvvZdUJ_01_KOC-C"},
+  {"id":591,"name_ar":"عباية طويل يومي مطرز","name_en":"Al Najma Women's Beaded Mesh Fabric Casual Loose Daily Long ","price":43.72,"image":"https://img.ltwebstatic.com/v4/j/dps/PS2026101224689/6fade5c9f7fa7b3a9569f0f9be5f06acd6e7e3c5f26ca57b8b4816e7cef693f9_thumbnail_405x552.jpg","url":"https://onelink.shein.com/61/693ai5ewx55k?ismg_ol=GMMyIvvZdUJ_01_KOC-C"},
   {"id":592,"name_ar":"بنطلون رياضي شتوي GLOWMODE","name_en":"GLOWMODE Heavyweight Fleece Wide Leg Joggers With Side Pockets","price":26.65,"image":"https://img.ltwebstatic.com/v4/j/dps/PS2026111320719/277d70b4ba64b35f2eaef4a863b435dd0acda7cb430316eea40019beabfa04c7_thumbnail_405x552.jpg","url":"https://onelink.shein.com/62/69f2xsp80mxq?ismg_ol=320gZ1Q90m6_01_KOC-C"},
 
   // ---------- منتجات أخرى — الملف الجديد (11) ----------
