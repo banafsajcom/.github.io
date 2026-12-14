@@ -463,12 +463,13 @@ if (
   return 'maternity';
 }
 
-// 0.5 أجهزة التجميل وإزالة الشعر (قبل الأطقم والمجوهرات)
+// 0.5 أجهزة التجميل وإزالة الشعر
+const textForBeauty = text.replace(/بليزر/g, '');
 if (
-  text.includes('جهاز') || text.includes('أجهزة') || text.includes('اجهزة') ||
-  text.includes('مجفف') || text.includes('سشوار') || text.includes('مكواة') ||
-  text.includes('مساج') || text.includes('إزالة الشعر') || text.includes('ازالة الشعر') ||
-  text.includes('ليزر') || text.includes('تجميل') ||
+  textForBeauty.includes('جهاز') || textForBeauty.includes('أجهزة') || textForBeauty.includes('اجهزة') ||
+  textForBeauty.includes('مجفف') || textForBeauty.includes('سشوار') || textForBeauty.includes('مكواة') ||
+  textForBeauty.includes('مساج') || textForBeauty.includes('إزالة الشعر') || textForBeauty.includes('ازالة الشعر') ||
+  textForBeauty.includes('ليزر') || textForBeauty.includes('تجميل') ||
   /\b(device|devices|hair removal|remover|laser|dryer|blowout|styler|massager|massage|epilator|straightener|curler|skincare|facial)\b/.test(en)
 ) {
   return 'beauty';
