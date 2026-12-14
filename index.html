@@ -464,21 +464,14 @@ if (
 }
 
 // 0.5 أجهزة التجميل وإزالة الشعر (مع استثناء الأحذية والبليزر)
-const isShoe =
-  text.includes('حذاء') || text.includes('أحذية') || text.includes('احذية') ||
-  text.includes('جزمة') || text.includes('بوت') || text.includes('صندل') ||
-  /\b(shoe|shoes|sneaker|sneakers|boot|boots|sandal|sandals|heel|heels)\b/.test(en);
+const isClothingWord =
+  /\b(skirt|dress|gown|blazer|jacket|coat|pants|trousers|set|top|blouse|shirt|sweater|leather|pu leather|embroidery)\b/.test(en) ||
+  text.includes('تنورة') || text.includes('فستان') || text.includes('بليزر') || text.includes('جلد') || text.includes('تطريز');
 
-const textForBeauty = text.replace(/بليزر/g, '');
-if (
-  !isShoe && (
-    textForBeauty.includes('جهاز') || textForBeauty.includes('أجهزة') || textForBeauty.includes('اجهزة') ||
-    textForBeauty.includes('مجفف') || textForBeauty.includes('سشوار') || textForBeauty.includes('مكواة') ||
-    textForBeauty.includes('مساج') || textForBeauty.includes('إزالة الشعر') || textForBeauty.includes('ازالة الشعر') ||
-    textForBeauty.includes('ليزر') || textForBeauty.includes('تجميل') ||
-    /\b(device|devices|hair removal|remover|laser|dryer|blowout|styler|massager|massage|epilator|straightener|curler|skincare|facial)\b/.test(en)
-  )
-) {
+if (!isShoe && !isClothingWord && (
+  textForBeauty.includes('جهاز') || ... ||
+  /\b(device|devices|hair removal|remover|laser\s*hair|hair\s*laser|dryer|blowout|styler|massager|massage|epilator|straightener|curler|skincare|facial)\b/.test(en)
+)) {
   return 'beauty';
 }
   // 1. العطور (أولوية قصوى)
