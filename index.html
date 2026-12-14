@@ -416,32 +416,24 @@ html[dir="ltr"] .nav-menu::after {
 let currentLang = 'ar';
 
  // تصحيح يدوي لأي منتج بالـ id (الاسم الأيسر = id، والأيمن = القسم)
+const categoryOrder = ['wedding', 'dresses', 'modest', 'coats', 'sets', 'tops', 'skirts', 'loungewear', 'shoes', 'bags', 'jewelry', 'watches', 'perfumes', 'maternity', 'beauty', 'other'];
+
 const categoryOverrides = {
- 91:'wedding',
- 90:'dresses',
- 451: 'loungewear',
-  590: 'loungewear', // إذا اعتبرتِ الأرواب ضمن ملابس المنزل
-  591: 'loungewear', // إذا اعتبرتِ الأرواب ضمن ملابس المنزل
-  592: 'loungewear', // بنطال joggers منزلي/رياضي
-  595: 'other',      // رف تخزين أحذية، وليس حذاءً
+  91: 'wedding',
+  90: 'dresses',
+  451: 'loungewear',
+  590: 'loungewear',
+  591: 'loungewear',
+  592: 'loungewear',
+  595: 'other',      // منظم/رف تخزين أحذية
   596: 'skirts',     // تنورة دانتيل
   599: 'loungewear', // روب حمام
-  603: 'coats',       // معطف طويل
-  28616287: 'sets',     // Blazer And Pants Suit
-  207615825: 'sets',    // Blazer + Jeans 2 Pieces Set
-  900000289: 'tops',    // بلوزة فقط وليست طقماً
-  // 900000069: 'jewelry',
-  // 900000074: 'jewelry',
-  900000452: 'loungewear',
-  900000453: 'loungewear',
-  900000454: 'loungewear',
-  900000455: 'loungewear',
-  900000456: 'loungewear'
+  603: 'coats',      // معطف طويل
+  609: 'coats'       // SHEIN x Rafa Kalimann Aloruh (معطف بيج)
+  // تم حذف الأرقام الكبيرة القديمة لأنها لم تعد موجودة في products.js
 };
 
-const categoryOrder = ['wedding', 'dresses', 'modest', 'coats', 'sets', 'tops', 'skirts', 'loungewear', 'shoes', 'bags', 'jewelry', 'watches', 'perfumes','maternity','beauty','other'];
-
-// كلمات الأزياء المحتشمة (أضف هنا أي كلمة جديدة)
+// كلمات الأزياء المحتشمة
 const modestWordsAr = ['عباية', 'عباءة', 'قفطان', 'كفتان', 'جلباب', 'حجاب', 'إسدال', 'اسدال', 'محتشم', 'خمار', 'بوركيني'];
 const modestRegexEn = /\b(abayas?|kaftans?|caftans?|jilbabs?|hijabs?|burkini|khimar|modest|islamic|muslim)\b/;
 
@@ -452,105 +444,188 @@ function getCategory(p) {
   const en = (p.name_en || '').toLowerCase();
   const text = ar + ' ' + en;
 
-  // إن ذُكرت قطعة ملابس في الاسم فلا يُعتبر المنتج مجوهرات حتى لو ذُكرت معه أقراط
-  const clothingHint = /\b(top|blouse|shirt|sweater|dress|skirt|cardigan|jumpsuit|pants|trousers|coat|jacket|hoodie)\b/.test(en) || text.includes('بلوزة') || text.includes('قميص') || text.includes('فستان') || text.includes('تنورة') || text.includes('سويتر') || text.includes('توب') || text.includes('بنطلون');
-// 0. ملابس الحوامل (قبل الأطقم والفساتين والجاكيتات)
-if (
-  text.includes('حوامل') || text.includes('أمومة') || text.includes('امومة') ||
-  text.includes('رضاعة') || text.includes('ولادة') ||
-  /\b(maternity|pregnant|pregnancy|baby shower|nursing|mom-to-be)\b/.test(en)
-) {
-  return 'maternity';
-}
+  // كلمات تدل على وجود قطعة ملابس
+  const clothingHint =
+    /\b(top|blouse|shirt|sweater|dress|skirt|cardigan|jumpsuit|romper|overalls|pants|trousers|coat|jacket|hoodie|blazer|leather|pu|viscose|embroidery|belted)\b/.test(en) ||
+    text.includes('بلوزة') || text.includes('قميص') || text.includes('فستان') ||
+    text.includes('تنورة') || text.includes('سويتر') || text.includes('توب') ||
+    text.includes('بنطلون') || text.includes('بليزر') || text.includes('جلد') ||
+    text.includes('تطريز') || text.includes('جمبسوت') || text.includes('أفرول') || text.includes('افرول');
 
-// 0.5 أجهزة التجميل وإزالة الشعر (مع استثناء الأحذية والبليزر)
-const isClothingWord =
-  /\b(skirt|dress|gown|blazer|jacket|coat|pants|trousers|set|top|blouse|shirt|sweater|leather|pu leather|embroidery)\b/.test(en) ||
-  text.includes('تنورة') || text.includes('فستان') || text.includes('بليزر') || text.includes('جلد') || text.includes('تطريز');
+  const isShoe =
+    text.includes('حذاء') || text.includes('أحذية') || text.includes('احذية') ||
+    text.includes('جزمة') || text.includes('بوت') || text.includes('صندل') || text.includes('كعب') ||
+    /\b(shoe|shoes|sneaker|sneakers|boot|boots|heel|heels|sandal|sandals|loafer|loafers|pumps)\b/.test(en);
 
-if (!isShoe && !isClothingWord && (
-  textForBeauty.includes('جهاز') || ... ||
-  /\b(device|devices|hair removal|remover|laser\s*hair|hair\s*laser|dryer|blowout|styler|massager|massage|epilator|straightener|curler|skincare|facial)\b/.test(en)
-)) {
-  return 'beauty';
-}
-  // 1. العطور (أولوية قصوى)
-  if (text.includes('عطر') || text.includes('برفان') || text.includes('بخور') || en.includes('perfume') || en.includes('fragrance') || en.includes('parfum') || en.includes('cologne') || text.includes('eau de')) {
+  const isShoeStorage =
+    /\b(storage|organizer|organiser|rack|shelf|holder)\b/.test(en) ||
+    text.includes('منظم') || text.includes('رف') || text.includes('تخزين');
+
+  const isRingBelt =
+    /\bring[-\s]?belt(ed)?\b/.test(en) || text.includes('حزام');
+
+  const isRingJewelry =
+    /\brings?\b/.test(en) &&
+    /(silver|gold|925|zircon|moissanite|diamond|stone|women|gift|wedding|bridal|couple|men|jewelry|plated)/.test(en);
+
+  // 0. ملابس الحوامل (أولوية قصوى)
+  if (
+    text.includes('حوامل') || text.includes('أمومة') || text.includes('امومة') ||
+    text.includes('رضاعة') || text.includes('ولادة') ||
+    /\b(maternity|pregnant|pregnancy|baby shower|nursing|mom-to-be)\b/.test(en)
+  ) {
+    return 'maternity';
+  }
+
+  // 0.5 أجهزة التجميل وإزالة الشعر (مع استثناء الملابس والأحذية ومنظم الأحذية والبليزر)
+  const isBeautyClothing =
+    clothingHint ||
+    /\b(skirt|dress|gown|blazer|jacket|coat|pants|trousers|top|blouse|shirt|sweater|leather|pu leather|embroidery)\b/.test(en) ||
+    text.includes('تنورة') || text.includes('فستان') || text.includes('بليزر') ||
+    text.includes('جلد') || text.includes('تطريز') || text.includes('معطف') || text.includes('جاكيت');
+
+  const textForBeauty = text.replace(/بليزر/g, '');
+
+  const isBeautyDevice =
+    textForBeauty.includes('جهاز') || textForBeauty.includes('أجهزة') || textForBeauty.includes('اجهزة') ||
+    textForBeauty.includes('مجفف') || textForBeauty.includes('سشوار') || textForBeauty.includes('مكواة') ||
+    textForBeauty.includes('مساج') || textForBeauty.includes('إزالة الشعر') || textForBeauty.includes('ازالة الشعر') ||
+    textForBeauty.includes('ليزر') || textForBeauty.includes('تجميل') ||
+    /\b(device|devices|hair removal|hair remover|remover|laser\s*hair|hair\s*laser|laser\s*removal|laser|dryer|blowout|styler|massager|massage|epilator|straightener|curler|skincare|facial|photon)\b/.test(en);
+
+  if (!isShoe && !isShoeStorage && !isBeautyClothing && isBeautyDevice) {
+    return 'beauty';
+  }
+
+  // 1. العطور
+  if (
+    text.includes('عطر') || text.includes('برفان') || text.includes('بخور') ||
+    en.includes('perfume') || en.includes('fragrance') || en.includes('parfum') ||
+    en.includes('cologne') || text.includes('eau de')
+  ) {
     return 'perfumes';
   }
 
-  // 2. ملابس النوم والبيجامات
-  if (text.includes('بيجامة') || text.includes('طقم نوم') || text.includes('لانجيري') || en.includes('pajama') || en.includes('loungewear') || en.includes('sleepwear') || en.includes('nightgown')) {
+  // 2. ملابس النوم والبيجامات والأرواب
+  if (
+    text.includes('بيجامة') || text.includes('طقم نوم') || text.includes('لانجيري') ||
+    text.includes('روب') || text.includes('برنس') || text.includes('باثروب') ||
+    en.includes('pajama') || en.includes('loungewear') || en.includes('sleepwear') ||
+    en.includes('nightgown') || en.includes('bathrobe') || /\brobes?\b/.test(en) ||
+    en.includes('nightdress') || en.includes('lingerie')
+  ) {
     return 'loungewear';
   }
 
-  // 3. الأحذية
-  if (text.includes('حذاء') || text.includes('بوت') || text.includes('صندل') || text.includes('كعب') || en.includes('shoe') || en.includes('boot') || en.includes('heel') || en.includes('sandal') || en.includes('sneaker')) {
+  // 3. الأحذية (مع استثناء منظم الأحذية)
+  if (isShoe && !isShoeStorage) {
     return 'shoes';
   }
 
   // 4. الحقائب
-  if (text.includes('حقيبة') || text.includes('شنطة') || en.includes('bag') || en.includes('clutch') || en.includes('tote') || en.includes('backpack')) {
+  if (
+    text.includes('حقيبة') || text.includes('شنطة') || text.includes('حقائب') || text.includes('شنط') ||
+    /\b(bag|bags|handbag|handbags|clutch|tote|backpack|purse)\b/.test(en)
+  ) {
     return 'bags';
   }
 
-  // 4.5 الأزياء المحتشمة: قبل الأطقم والفساتين، بشرط ألا يكون فستان زفاف ولا إكسسوار حجاب
-const isWeddingGuestOrEvent =
-  /\b(wedding guest|guest.*wedding|wedding party|wedding events?|bridesmaid)\b/.test(en);
+  // 4.5 الأزياء المحتشمة
+  const isWeddingGuestOrEvent =
+    /\b(wedding guest|guest.*wedding|wedding party|wedding events?|bridesmaid)\b/.test(en);
 
-const isWeddingDress =
-  !isWeddingGuestOrEvent &&
-  (text.includes('فستان') || /\b(dress|gown)\b/.test(en)) &&
-  (
-    text.includes('فستان زفاف') ||
-    /\b(bride|bridal|wedding dress|wedding gown|bridal gown)\b/.test(en)
-  );
-  const jewelryHint = text.includes('مجوهرات') || text.includes('دبوس') || text.includes('بروش') || /\b(pin|pins|brooch|jewelry|necklace|earring|earrings|bracelet|ring)\b/.test(en);
+  const isWeddingDress =
+    !isWeddingGuestOrEvent &&
+    (text.includes('فستان') || /\b(dress|gown)\b/.test(en)) &&
+    (
+      text.includes('فستان زفاف') ||
+      /\b(bride|bridal|wedding dress|wedding gown|bridal gown)\b/.test(en)
+    );
+
+  const jewelryHint =
+    text.includes('مجوهرات') || text.includes('دبوس') || text.includes('بروش') ||
+    /\b(pin|pins|brooch|jewelry|necklace|earring|earrings|bracelet|ring)\b/.test(en);
+
   if (!isWeddingDress && !jewelryHint && (modestWordsAr.some(w => text.includes(w)) || modestRegexEn.test(en))) {
     return 'modest';
   }
 
-  // 5. الأطقم (مع التقاط أطقم المجوهرات)
-  if (text.includes('طقم') || en.includes('set') || en.includes('2pcs') || en.includes('2 pieces') || en.includes('two piece')) {
-    if (!clothingHint && (text.includes('مجوهرات') || text.includes('خاتم') || text.includes('خواتم') || text.includes('عقد') || text.includes('قلادة') || text.includes('سلسلة') || text.includes('سوار') || en.includes('jewelry') || /\brings?\b/.test(en) || en.includes('necklace') || en.includes('bracelet'))) {
+  // 4.7 فساتين الزفاف (قبل الأطقم لضمان عدم دخول فستان زفاف كطقم)
+  if (isWeddingDress) {
+    return 'wedding';
+  }
+
+  // 5. الأطقم والجمبسوت والأفرول (مع التقاط أطقم المجوهرات)
+  if (
+    text.includes('طقم') ||
+    text.includes('جمبسوت') || text.includes('أفرول') || text.includes('افرول') ||
+    /\b(set|sets|2pcs|2 pieces|two piece|two-piece|3pcs|3 pieces|jumpsuit|jumpsuits|overalls|romper|playsuit|catsuit)\b/.test(en)
+  ) {
+    if (
+      !clothingHint && !isRingBelt &&
+      (
+        text.includes('مجوهرات') || text.includes('خاتم') || text.includes('خواتم') ||
+        text.includes('عقد') || text.includes('قلادة') || text.includes('سلسلة') || text.includes('سوار') ||
+        en.includes('jewelry') || en.includes('necklace') || en.includes('bracelet') ||
+        isRingJewelry
+      )
+    ) {
       return 'jewelry';
     }
-    if (text.includes('فستان') || en.includes('dress')) {
+    if (text.includes('فستان') || /\b(dress|gown)\b/.test(en)) {
       return 'dresses';
     }
     return 'sets';
   }
 
-  // 6. المجوهرات والساعات
-  if (!clothingHint && (text.includes('مجوهرات') || text.includes('خاتم') || text.includes('عقد') || text.includes('قلادة') || text.includes('أقراط') || text.includes('اقراط') || en.includes('jewelry') || en.includes('necklace') || en.includes('bracelet') || en.includes('earring') || /\bring\b/.test(en))) {
+  // 6. المجوهرات والساعات (مع استثناء ring belted)
+  if (
+    !clothingHint && !isRingBelt &&
+    (
+      text.includes('مجوهرات') || text.includes('خاتم') || text.includes('عقد') ||
+      text.includes('قلادة') || text.includes('أقراط') || text.includes('اقراط') ||
+      en.includes('jewelry') || en.includes('necklace') || en.includes('bracelet') ||
+      en.includes('earring') || isRingJewelry
+    )
+  ) {
     return 'jewelry';
   }
-  if (text.includes('ساعة') || en.includes('watch')) {
+
+  if (text.includes('ساعة') || /\bwatch(es)?\b/.test(en)) {
     return 'watches';
   }
 
-  // 7. فساتين الزفاف
-  if (isWeddingDress) {
-    return 'wedding';
-  }
-
-  // 8. المعاطف والجاكيتات
-  if (text.includes('معطف') || text.includes('جاكيت') || text.includes('بليزر') || text.includes('فرو') || en.includes('coat') || en.includes('jacket') || en.includes('blazer') || en.includes('fur')) {
+  // 8. المعاطف والجاكيتات والبليزرات
+  if (
+    text.includes('معطف') || text.includes('جاكيت') || text.includes('بليزر') ||
+    text.includes('فرو') || text.includes('بالطو') ||
+    en.includes('coat') || en.includes('jacket') || en.includes('blazer') ||
+    en.includes('fur') || en.includes('trench') || en.includes('double-breasted') ||
+    en.includes('double breasted') || en.includes('puffer') || en.includes('parka') ||
+    en.includes('windproof') || en.includes('overcoat') || isRingBelt
+  ) {
     return 'coats';
   }
 
   // 9. الفساتين العادية
-  if (text.includes('فستان') || en.includes('dress') || en.includes('gown')) {
+  if (text.includes('فستان') || /\b(dress|gown)\b/.test(en)) {
     return 'dresses';
   }
 
   // 10. التنانير
-  if (text.includes('تنورة') || en.includes('skirt')) {
+  if (
+    text.includes('تنورة') || /\bskirts?\b/.test(en) ||
+    ((text.includes('pu leather') || text.includes('embroidery pu')) && !/\b(pants|trousers|leggings)\b/.test(en))
+  ) {
     return 'skirts';
   }
 
   // 11. التوبات والبلوزات
-  if (text.includes('بلوزة') || text.includes('قميص') || text.includes('سويتر') || text.includes('توب') || en.includes('top') || en.includes('blouse') || en.includes('shirt') || en.includes('sweater')) {
+  if (
+    text.includes('بلوزة') || text.includes('قميص') || text.includes('سويتر') ||
+    text.includes('توب') || text.includes('كارديجان') || text.includes('سويت شيرت') ||
+    /\b(top|tops|blouse|blouses|shirt|shirts|sweater|sweaters|hoodie|hoodies|sweatshirt|sweatshirts|cardigan|cardigans|pullover|t-shirt|t-shirts|tee|tees)\b/.test(en)
+  ) {
     return 'tops';
   }
 
@@ -558,11 +633,13 @@ const isWeddingDress =
 }
 
 const arRules = [
+  ['maternity', ['حوامل', 'أمومة', 'امومة', 'رضاعة', 'ولادة']],
+  ['beauty',    ['جهاز', 'أجهزة', 'اجهزة', 'مجفف', 'سشوار', 'مكواة', 'مساج', 'إزالة الشعر', 'ليزر', 'تجميل']],
   ['shoes',     ['بوت', 'حذاء', 'أحذية', 'صندل', 'جزمة']],
-  ['bags',      ['حقيبة', 'حقائب', 'شنطة']],
+  ['bags',      ['حقيبة', 'حقائب', 'شنطة', 'شنط']],
   ['coats',     ['معطف', 'بالطو']],
   ['jackets',   ['جاكيت', 'بليزر']],
-  ['sets',      ['طقم', 'بدلة']],
+  ['sets',      ['طقم', 'بدلة', 'جمبسوت', 'أفرول', 'افرول']],
   ['jewelry',   ['مجوهرات', 'خاتم', 'عقد', 'أقراط', 'اقراط', 'قلادة', 'سوار']],
   ['watches',   ['ساعة']],
   ['dresses',   ['فستان', 'عباية', 'قفطان', 'روب']],
@@ -572,38 +649,39 @@ const arRules = [
 ];
 
 const enRules = [
+  ['maternity', /\b(maternity|pregnant|pregnancy|baby shower|nursing|mom-to-be)\b/],
+  ['beauty',    /\b(device|devices|hair removal|remover|laser\s*hair|hair\s*laser|dryer|blowout|styler|massager|massage|epilator|straightener|curler|skincare|facial|photon)\b/],
   ['wedding',   /\b(wedding dress|bridal gown)\b/],
-  ['shoes',     /\b(boots?|heels?|sandals?|shoes?|pumps|sneakers?)\b/],
-  ['bags',      /\b(bags?|handbag|clutch|backpack)\b/],
+  ['shoes',     /\b(boots?|heels?|sandals?|shoes?|pumps|sneakers?|loafers?)\b/],
+  ['bags',      /\b(bags?|handbag|clutch|backpack|purse|tote)\b/],
   ['watches',   /\bwatch(es)?\b/],
   ['jewelry',   /\b(rings?|necklaces?|earrings?|bracelets?|jewelry|moissanite|zirconia|pendant)\b/],
-  ['coats',     /\b(overcoat|coat)\b/],
-  ['jackets',   /\b(jackets?|blazer|puffer)\b/],
-  ['jumpsuits', /\bjumpsuit\b/],
-  ['skirts',    /\bskirt\b/],
-  ['sets',      /\b(set|suit|2pcs|2 pieces|two pieces?)\b/],
+  ['coats',     /\b(overcoat|coat|trench|puffer|parka|double[- ]breasted)\b/],
+  ['jackets',   /\b(jackets?|blazer|blazers)\b/],
+  ['jumpsuits', /\b(jumpsuit|jumpsuits|romper|overalls|playsuit)\b/],
+  ['skirts',    /\bskirts?\b/],
+  ['sets',      /\b(set|sets|suit|2pcs|2 pieces|two pieces?)\b/],
   ['dresses',   /\b(dress|gown|abaya|kaftan|robe)\b/],
-  ['tops',      /\b(sweater|cardigan|blouse|top|sweatshirt|shirt)\b/]
+  ['tops',      /\b(sweater|cardigan|blouse|top|sweatshirt|shirt|hoodie)\b/]
 ];
 
-  
-  const categoryNames = {
-  wedding:   { ar: '👰 فساتين الزفاف',           en: '👰 Wedding Dresses' },
-  dresses:   { ar: '👗 فساتين سهرة ومناسبات',    en: '👗 Evening & Formal Dresses' },
-    modest:    { ar: '🌸 الأزياء المحتشمة', en: '🌸 Modest Fashion' },
-  coats:     { ar: '🧥 المعاطف والجاكيتات',      en: '🧥 Coats & Jackets' },
-  sets:      { ar: '🛍️ الأطقم والبدلات',         en: '🛍️ Sets & Suits' },
-  tops:      { ar: '👚 البلوزات والتوبات',       en: '👚 Tops & Sweaters' },
-  skirts:    { ar: '👗 التنانير',                en: '👗 Skirts' },
-  loungewear:{ ar: '🩳 ملابس النوم والبيجامات',  en: '🩳 Loungewear & Pajamas' },
-  shoes:     { ar: '👠 الأحذية والبوتات',        en: '👠 Shoes & Boots' },
-  bags:      { ar: '👜 الحقائب',                 en: '👜 Bags' },
-  jewelry:   { ar: '💍 المجوهرات',               en: '💍 Jewelry' },
-  watches:   { ar: '⌚ الساعات',                 en: '⌚ Watches' },
-  perfumes:  { ar: '🌸 العطور',                  en: '🌸 Perfumes' },
-   maternity: { ar: '🤰 ملابس الحوامل', en: '🤰 Maternity' },
-beauty:    { ar: '✨ أجهزة التجميل وإزالة الشعر', en: '✨ Beauty Devices' },
-  other:     { ar: '✨ منتجات أخرى',             en: '✨ Other Products' }
+const categoryNames = {
+  wedding:    { ar: '👰 فساتين الزفاف',           en: '👰 Wedding Dresses' },
+  dresses:    { ar: '👗 فساتين سهرة ومناسبات',    en: '👗 Evening & Formal Dresses' },
+  modest:     { ar: '🌸 الأزياء المحتشمة',        en: '🌸 Modest Fashion' },
+  coats:      { ar: '🧥 المعاطف والجاكيتات',      en: '🧥 Coats & Jackets' },
+  sets:       { ar: '🛍️ الأطقم والبدلات',         en: '🛍️ Sets & Suits' },
+  tops:       { ar: '👚 البلوزات والتوبات',       en: '👚 Tops & Sweaters' },
+  skirts:     { ar: '👗 التنانير',                en: '👗 Skirts' },
+  loungewear: { ar: '🩳 ملابس النوم والبيجامات',  en: '🩳 Loungewear & Pajamas' },
+  shoes:      { ar: '👠 الأحذية والبوتات',        en: '👠 Shoes & Boots' },
+  bags:       { ar: '👜 الحقائب',                 en: '👜 Bags' },
+  jewelry:    { ar: '💍 المجوهرات',               en: '💍 Jewelry' },
+  watches:    { ar: '⌚ الساعات',                 en: '⌚ Watches' },
+  perfumes:   { ar: '🌸 العطور',                  en: '🌸 Perfumes' },
+  maternity:  { ar: '🤰 ملابس الحوامل',           en: '🤰 Maternity' },
+  beauty:     { ar: '✨ أجهزة التجميل وإزالة الشعر', en: '✨ Beauty Devices' },
+  other:      { ar: '✨ منتجات أخرى',             en: '✨ Other Products' }
 };
 const REPORT_KEY = 'b4b20d39-ba5d-4649-a2a0-5112f2488b14';
 
