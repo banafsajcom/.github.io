@@ -454,7 +454,25 @@ function getCategory(p) {
 
   // إن ذُكرت قطعة ملابس في الاسم فلا يُعتبر المنتج مجوهرات حتى لو ذُكرت معه أقراط
   const clothingHint = /\b(top|blouse|shirt|sweater|dress|skirt|cardigan|jumpsuit|pants|trousers|coat|jacket|hoodie)\b/.test(en) || text.includes('بلوزة') || text.includes('قميص') || text.includes('فستان') || text.includes('تنورة') || text.includes('سويتر') || text.includes('توب') || text.includes('بنطلون');
+// 0. ملابس الحوامل (قبل الأطقم والفساتين والجاكيتات)
+if (
+  text.includes('حوامل') || text.includes('أمومة') || text.includes('امومة') ||
+  text.includes('رضاعة') || text.includes('ولادة') ||
+  /\b(maternity|pregnant|pregnancy|baby shower|nursing|mom-to-be)\b/.test(en)
+) {
+  return 'maternity';
+}
 
+// 0.5 أجهزة التجميل وإزالة الشعر (قبل الأطقم والمجوهرات)
+if (
+  text.includes('جهاز') || text.includes('أجهزة') || text.includes('اجهزة') ||
+  text.includes('مجفف') || text.includes('سشوار') || text.includes('مكواة') ||
+  text.includes('مساج') || text.includes('إزالة الشعر') || text.includes('ازالة الشعر') ||
+  text.includes('ليزر') || text.includes('تجميل') ||
+  /\b(device|devices|hair removal|remover|laser|dryer|blowout|styler|massager|massage|epilator|straightener|curler|skincare|facial)\b/.test(en)
+) {
+  return 'beauty';
+}
   // 1. العطور (أولوية قصوى)
   if (text.includes('عطر') || text.includes('برفان') || text.includes('بخور') || en.includes('perfume') || en.includes('fragrance') || en.includes('parfum') || en.includes('cologne') || text.includes('eau de')) {
     return 'perfumes';
