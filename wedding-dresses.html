@@ -382,5 +382,18 @@
     }).catch(() => { btn.disabled = false; btn.textContent = T.fail[lang]; });
   }
 </script>
+  <!-- Track Buy on Shein clicks -->
+<script>
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a[href*="shein.com"]');
+    if (!link) return;
+    if (typeof gtag === 'function') {
+      gtag('event', 'buy_on_shein_click', {
+        link_url: link.href,
+        page_location: window.location.href
+      });
+    }
+  });
+</script>
 </body>
 </html>
