@@ -19,12 +19,12 @@ const modestWordsAr = ['عباية', 'عباءة', 'قفطان', 'كفتان', '
 const modestRegexEn = /\b(abayas?|kaftans?|caftans?|jilbabs?|hijabs?|burkini|khimar|modest|islamic|muslim)\b/;
 
 function getCategory(p) {
+  if (p && p.giftForHim === true) return 'giftsForHim';
   if (categoryOverrides[p.id]) return categoryOverrides[p.id];
 
   const ar = (p.name_ar || '').toLowerCase();
   const en = (p.name_en || '').toLowerCase();
   const text = ar + ' ' + en;
-
   // إن ذُكرت قطعة ملابس في الاسم فلا يُعتبر المنتج مجوهرات حتى لو ذُكرت معه أقراط (مثل: Top & Earrings)
   const clothingHint = /\b(top|blouse|shirt|sweater|dress|skirt|cardigan|jumpsuit|pants|trousers|coat|jacket|hoodie)\b/.test(en) || text.includes('بلوزة') || text.includes('قميص') || text.includes('فستان') || text.includes('تنورة') || text.includes('سويتر') || text.includes('توب') || text.includes('بنطلون');
 
