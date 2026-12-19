@@ -64,9 +64,10 @@ function sortProductsByPrice(products, order) {
 }
 
 (function () {
-  function addCategoryPriceSort() {
+  function addCategoryTools() {
     const shelfHead = document.querySelector(".shelf-head");
-    if (!shelfHead || !document.getElementById("grid")) return;
+    const grid = document.getElementById("grid");
+    if (!shelfHead || !grid) return;
 
     let pageItems;
     try {
@@ -77,61 +78,91 @@ function sortProductsByPrice(products, order) {
     if (!Array.isArray(pageItems) || typeof renderAll !== "function") return;
 
     const originalItems = pageItems.slice();
-    const control = document.createElement("div");
-    control.className = "category-price-sort";
+    const tools = document.createElement("div");
+    tools.className = "category-tools";
 
-    const label = document.createElement("label");
-    label.htmlFor = "categoryPriceSort";
-    const select = document.createElement("select");
-    select.id = "categoryPriceSort";
-    select.setAttribute("aria-label", "Sort products by price");
+    const searchControl = document.createElement("div");
+    searchControl.className = "category-search-control";
+    const searchLabel = document.createElement("label");
+    searchLabel.htmlFor = "categoryProductSearch";
+    const searchInput = document.createElement("input");
+    searchInput.id = "categoryProductSearch";
+    searchInput.type = "search";
+    searchInput.autocomplete = "off";
 
+    const sortControl = document.createElement("div");
+    sortControl.className = "category-price-sort";
+    const sortLabel = document.createElement("label");
+    sortLabel.htmlFor = "categoryPriceSort";
+    const sortSelect = document.createElement("select");
+    sortSelect.id = "categoryPriceSort";
     const options = ["default", "asc", "desc"].map(function (value) {
       const option = document.createElement("option");
       option.value = value;
-      select.appendChild(option);
+      sortSelect.appendChild(option);
       return option;
     });
 
     function updateLabels() {
       const isEnglish = document.documentElement.lang === "en";
-      label.textContent = isEnglish ? "Sort by price:" : "ترتيب حسب السعر:";
-      select.setAttribute("aria-label", label.textContent.replace(":", ""));
-      options[0].textContent = isEnglish
-        ? "Default order"
-        : "الترتيب الافتراضي";
+      searchLabel.textContent = isEnglish ? "Search this category:" : "ابحثي في هذه الفئة:";
+      searchInput.placeholder = isEnglish ? "Product name" : "اسم المنتج";
+      searchInput.setAttribute("aria-label", isEnglish ? "Search products in this category" : "ابحثي عن المنتجات في هذه الفئة");
+      sortLabel.textContent = isEnglish ? "Sort by price:" : "ترتيب حسب السعر:";
+      sortSelect.setAttribute("aria-label", isEnglish ? "Sort by price" : "ترتيب حسب السعر");
+      options[0].textContent = isEnglish ? "Default order" : "الترتيب الافتراضي";
       options[1].textContent = isEnglish ? "Lowest price" : "الأقل سعرًا";
       options[2].textContent = isEnglish ? "Highest price" : "الأعلى سعرًا";
     }
 
-    select.addEventListener("change", function () {
-      const orderedItems = sortProductsByPrice(originalItems, select.value);
-      pageItems.splice(0, pageItems.length);
-      orderedItems.forEach(function (product) {
-        pageItems.push(product);
+    function renderCurrentView() {
+      const term = searchInput.value.trim().toLocaleLowerCase();
+      const filteredItems = originalItems.filter(function (product) {
+        const searchable = [product.name_ar, product.name_en]
+          .filter(Boolean)
+          .join(" ")
+          .toLocaleLowerCase();
+        return !term || searchable.includes(term);
       });
+      const orderedItems = sortProductsByPrice(filteredItems, sortSelect.value);
+      pageItems.splice(0, pageItems.length);
+      orderedItems.forEach(function (product) { pageItems.push(product); });
       shown = Math.min(PAGE_SIZE, pageItems.length);
       renderAll();
-    });
 
-    control.appendChild(label);
-    control.appendChild(select);
-    shelfHead.appendChild(control);
-    updateLabels();
+      if (!pageItems.length && term) {
+        grid.innerHTML = '<p class="empty">' + (document.documentElement.lang === "en"
+          ? "No products match your search in this category."
+          : "لم نعثر على منتجات تطابق بحثك في هذه الفئة.") + "</p>";
+      }
+    }
 
+    searchControl.appendChild(searchLabel);
+    searchControl.appendChild(searchInput);
+    sortControl.appendChild(sortLabel);
+    sortControl.appendChild(sortSelect);
+    tools.appendChild(searchControl);
+    tools.appendChild(sortControl);
+    shelfHead.appendChild(tools);
+
+    searchInput.addEventListener("input", renderCurrentView);
+    sortSelect.addEventListener("change", renderCurrentView);
     const langButton = document.getElementById("langBtn");
-    if (langButton) langButton.addEventListener("click", updateLabels);
+    if (langButton) langButton.addEventListener("click", function () {
+      updateLabels();
+      renderCurrentView();
+    });
+    updateLabels();
   }
 
   const style = document.createElement("style");
-  style.textContent =
-    ".category-price-sort{display:flex;align-items:center;gap:.45rem;margin-inline-start:auto;font-size:.85rem}.category-price-sort select{max-width:100%;padding:.4rem .6rem;border:1px solid #D1C4E9;border-radius:8px;background:#fff;color:#2D1B36;font:inherit}@media(max-width:600px){.category-price-sort{width:100%;justify-content:flex-end}.category-price-sort select{max-width:70vw}}";
+  style.textContent = ".category-tools{display:flex;align-items:flex-end;justify-content:flex-end;gap:.7rem;flex-wrap:wrap;margin-inline-start:auto;font-size:.85rem}.category-search-control,.category-price-sort{display:flex;flex-direction:column;gap:.2rem}.category-search-control input,.category-price-sort select{max-width:100%;min-height:38px;padding:.4rem .6rem;border:1px solid #D1C4E9;border-radius:8px;background:#fff;color:#2D1B36;font:inherit}.category-search-control input{min-width:190px}.category-price-sort select{min-width:145px}@media(max-width:600px){.category-tools{width:100%;justify-content:stretch}.category-search-control{flex:1;min-width:160px}.category-search-control input{width:100%;min-width:0}.category-price-sort{min-width:135px}.category-price-sort select{width:100%;min-width:0}}";
   document.head.appendChild(style);
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", addCategoryPriceSort);
+    document.addEventListener("DOMContentLoaded", addCategoryTools);
   } else {
-    addCategoryPriceSort();
+    addCategoryTools();
   }
 })();
 
