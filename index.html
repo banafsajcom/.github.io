@@ -759,7 +759,8 @@ function renderProducts() {
   const grid = document.getElementById('productsGrid');
   if (!grid) return; // حماية إذا لم يجد الحاوية
 
-  const search = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+ const rawSearch = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+const search = rawSearch.replace(/she\s*in|شي\s*[إأآا]ن/gi, '').trim();
   const urlParams = new URLSearchParams(window.location.search);
   const selectedCategory = urlParams.get('cat');
 
