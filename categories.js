@@ -116,7 +116,8 @@ function sortProductsByPrice(products, order) {
     }
 
     function renderCurrentView() {
-      const term = searchInput.value.trim().toLocaleLowerCase();
+      const rawTerm = searchInput.value.trim().toLocaleLowerCase();
+const term = rawTerm.replace(/she\s*in|شي\s*[إأآا]ن/gi, '').trim();
       const filteredItems = originalItems.filter(function (product) {
         const searchable = [product.name_ar, product.name_en]
           .filter(Boolean)
