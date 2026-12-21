@@ -896,7 +896,6 @@ const myProducts = [
   {"id":949,"name_ar":"ماكينة حلاقة فيليبس ثلاثية الأبعاد","name_en":"PHILIPS 3D Floating Electric Shaver, Ultra Clean, 35-Day Battery Life, IPX7 Waterproof, USB-A Charging","price":43.84,"image":"https://img.ltwebstatic.com/v4/p/spmp/2026/12/19/0c/179767088975be1684cf1e153d8c248be63abc3c23_thumbnail_405x552.png","url":"https://onelink.shein.com/64/6bx76j2l4o3t?ismg_ol=3erV7ijl334_01_KOC-C","giftForHim":true},
 
   // ========== إكسسوارات وأخرى (2) ==========
-  {"id":926,"name_ar":"نظارة ذكية SENBONO بكاميرا وبلوتوث","name_en":"SENBONO Smart Glasses, Equipped With 8MP HD Camera, Bluetooth Audio Glasses, Built-In Speaker And Microphone, Supports Hands-Free Video Recording And Photo Taking, Compatible With IOS/Android, Unisex","price":42.35,"image":"https://img.ltwebstatic.com/v4/p/pics1/2026/12/10/1e/1796870352c84649049027a268a632974fdf0960d1.png","url":"https://onelink.shein.com/64/6bx5k3rn1h5v?ismg_ol=82EyPy2ARVY_01_KOC-C","giftForHim":true},
   {"id":940,"name_ar":"سبحة 33 حبة راتنج يدوية طويلة","name_en":"33-Bead Long Barrel Prayer Beads 8*16.5mm Smooth Resin Tasbih, Handmade Exquisite Woven Contrast Color Tassel Tail","price":26.3,"image":"https://img.ltwebstatic.com/v4/j/spmp/2026/06/29/4e/17827209957ab9b118d83b3b12b757a07d879d366a_thumbnail_405x552.jpg","url":"https://onelink.shein.com/64/6bx6dr7czv3r?ismg_ol=1HnR8C3meUE_01_KOC-C","giftForHim":true},
 
 ];
