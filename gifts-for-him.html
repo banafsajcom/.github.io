@@ -110,6 +110,23 @@
       font-weight: 700;
     }
 
+    .report {
+      display: block;
+      width: 100%;
+      padding: .55rem;
+      border: 1px solid var(--purple);
+      border-radius: 30px;
+      background: transparent;
+      color: var(--purple);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .report:disabled {
+      opacity: .7;
+      cursor: default;
+    }
+
     .empty {
       background: #fff;
       border: 1px solid var(--border);
@@ -125,6 +142,7 @@
       .price { font-size: .75rem; }
       .price small { font-size: .58rem; }
       .buy { font-size: .68rem; padding: .4rem .2rem; }
+      .report { font-size: .64rem; padding: .4rem .2rem; }
     }
   </style>
 </head>
@@ -214,9 +232,63 @@
               <a class="buy" href="${esc(url)}" target="_blank" rel="sponsored noopener">
                 ${lang === 'ar' ? 'اشترِ من SHEIN' : 'Buy on SHEIN'}
               </a>
+              <button type="button" class="report" onclick="reportBroken('${esc(p.id)}', this)">
+                ${lang === 'ar' ? 'أبلغ عن رابط لا يعمل' : 'Report broken link'}
+              </button>
             </div>
           </article>`;
       }).join('');
+    }
+
+    function reportBroken(id, btn) {
+      const doneText = lang === 'ar' ? '✓ شكرًا لبلاغك' : '✓ Thanks for reporting';
+      const failText = lang === 'ar' ? 'تعذر الإرسال؛ حاولي مجددًا' : 'Could not send; try again';
+
+      try {
+        if (localStorage.getItem('rep_' + id)) {
+          btn.textContent = doneText;
+          return;
+        }
+      } catch (e) {}
+
+      const product = myProducts.find(p => String(p.id) === String(id));
+      if (!product || typeof REPORT_KEY === 'undefined') {
+        btn.textContent = failText;
+        return;
+      }
+
+      btn.disabled = true;
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: REPORT_KEY,
+          subject: 'رابط لا يعمل - بنفسج',
+          from_name: 'Banafsaj',
+          message:
+            'ID: ' + product.id + '\n' +
+            (product.name_ar || product.name_en || '') + '\n' +
+            (product.url || '') + '\n' +
+            'الصفحة: gifts-for-him.html'
+        })
+      })
+        .then(response => response.json())
+        .then(result => {
+          if (result.success) {
+            btn.textContent = doneText;
+            try { localStorage.setItem('rep_' + id, '1'); } catch (e) {}
+          } else {
+            btn.disabled = false;
+            btn.textContent = failText;
+          }
+        })
+        .catch(() => {
+          btn.disabled = false;
+          btn.textContent = failText;
+        });
     }
 
     function setLanguage(next) {
