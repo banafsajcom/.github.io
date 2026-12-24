@@ -209,27 +209,53 @@ section[style*="margin:2rem auto 0"] h2 { font-size: 1rem !important; margin-bot
   .product-card .btn-add { padding: .35rem !important; font-size: .78rem; }
 }
 
-/* ===== سهم يدل على وجود أقسام أخرى ===== */
-.nav-menu::after {
-  content: '‹';
-  flex: 0 0 auto;
+/* زر واضح للوصول إلى بقية أقسام القائمة */
+.nav-menu .nav-more {
   position: sticky;
   inset-inline-end: 0;
-  width: 38px;
+  z-index: 3;
+  flex: 0 0 auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-inline-start: -4px;
-  display: flex; align-items: center; justify-content: flex-start;
-  padding-inline-start: 6px;
-  font-size: 22px; font-weight: 800; line-height: 1; color: #fff;
-  background: linear-gradient(to right, #4A1C55 55%, rgba(74,28,85,0));
-  pointer-events: none;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50px;
+  color: #fff;
+  background: linear-gradient(to right, rgba(74, 28, 85, 0), #6B2D7B 30%, #6B2D7B);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(74, 28, 85, 0.75);
 }
-html[dir="ltr"] .nav-menu::after {
+
+.nav-menu .nav-more::after {
+  content: '‹';
+  margin-inline-start: 5px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+html[dir="ltr"] .nav-menu .nav-more {
+  background: linear-gradient(to left, rgba(74, 28, 85, 0), #6B2D7B 30%, #6B2D7B);
+}
+
+html[dir="ltr"] .nav-menu .nav-more::after {
   content: '›';
-  justify-content: flex-end;
-  padding-inline-start: 0; padding-inline-end: 6px;
-  background: linear-gradient(to left, #4A1C55 55%, rgba(74,28,85,0));
 }
-.nav-menu.no-more::after { display: none; }
+
+.nav-menu .nav-more[hidden] {
+  display: none !important;
+}
+
+.nav-menu .nav-more:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
  /* بطاقات أصغر للهاتف مع الحفاظ على وضوح النص */
 @media (max-width: 600px) {
   .products-grid {
@@ -323,6 +349,7 @@ html[dir="ltr"] .nav-menu::after {
  <a href="/maternity.html" data-ar="حوامل" data-en="Maternity">حوامل</a>
 <a href="/beauty.html" data-ar="تجميل" data-en="Beauty">تجميل</a>
  <a href="/gifts-for-him.html" data-ar="هدايا للرجال" data-en="Gifts for Him">هدايا للرجال</a>
+ <button type="button" class="nav-more" id="navMore" data-ar="المزيد" data-en="More" hidden>المزيد</button>
 </nav>
   </div>
 </header>
@@ -891,14 +918,29 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 </script>
   <script>
-  // يخفي السهم عند الوصول لآخر الأقسام أو عندما تتسع كلها على الشاشة
+<script>
+  // يظهر زر «المزيد» عند وجود أقسام مخفية، ويخفيه عند الوصول إلى النهاية
   (function () {
     var n = document.querySelector('.nav-menu');
-    if (!n) return;
+    var b = document.getElementById('navMore');
+    if (!n || !b) return;
+
     function update() {
+      // نقيس عرض روابط الأقسام وحدها، دون احتساب الزر نفسه
+      b.hidden = true;
       var max = n.scrollWidth - n.clientWidth;
-      n.classList.toggle('no-more', max <= 4 || Math.abs(n.scrollLeft) >= max - 4);
+      var atEnd = Math.abs(n.scrollLeft) >= max - 4;
+      b.hidden = max <= 4 || atEnd;
     }
+
+    b.addEventListener('click', function () {
+      var direction = getComputedStyle(n).direction === 'rtl' ? -1 : 1;
+      n.scrollBy({
+        left: direction * Math.max(180, n.clientWidth * 0.75),
+        behavior: 'smooth'
+      });
+    });
+
     n.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     window.addEventListener('load', update);
