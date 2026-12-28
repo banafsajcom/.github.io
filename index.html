@@ -883,7 +883,7 @@ function createProductCard(p) {
     : '';
 
   return `
-    <div class="product-card">
+    <div class="product-card" style="position:relative;">
       <img class="product-img" src="${p.image}" alt="${displayName}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/250x250?text=Banafsaj'">
       <div class="product-body">
         <div class="product-title">${displayName}</div>
