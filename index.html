@@ -339,6 +339,44 @@ html[dir="ltr"] .nav-menu .nav-more::after {
     font-size: 10px;
   }
 }
+ .install-help {
+  width: calc(100% - 2rem);
+  max-width: 1200px;
+  margin: .35rem auto 1rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.install-help summary {
+  display: table;
+  margin: 0 auto;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary);
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.install-help summary::marker {
+  color: #B42318;
+}
+
+.install-help__steps {
+  margin-top: .45rem;
+  padding: .5rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  font-size: .8rem;
+  line-height: 1.7;
+}
+
+.install-help__steps p {
+  margin: .25rem 0;
+}
   </style>
  <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -396,6 +434,24 @@ html[dir="ltr"] .nav-menu .nav-more::after {
     data-en="Your favorites are private and saved only on this device."
   >مفضلتكِ خاصة بكِ ومحفوظة على جهازكِ فقط.</span>
 </div>
+ <details class="install-help">
+  <summary
+    data-ar="ثبّتي بنفسج على شاشة هاتفكِ للوصول السريع — طريقة التثبيت"
+    data-en="Install Banafsaj on your phone for quick access — How to install"
+  >ثبّتي بنفسج على شاشة هاتفكِ للوصول السريع — طريقة التثبيت</summary>
+
+  <div class="install-help__steps">
+    <p
+      data-ar="Android (Chrome): افتحي قائمة ⋮ واختاري «Install app». إذا لم يظهر الخيار، اختاري «Install and create shortcut»، ثم «Create shortcut»، ثم «Add»."
+      data-en="Android (Chrome): open the ⋮ menu and choose “Install app”. If it isn’t available, choose “Install and create shortcut” → “Create shortcut” → “Add”."
+    >Android (Chrome): افتحي قائمة ⋮ واختاري «Install app». إذا لم يظهر الخيار، اختاري «Install and create shortcut»، ثم «Create shortcut»، ثم «Add».</p>
+
+    <p
+      data-ar="iPhone (Safari): اضغطي «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، ثم «إضافة» (Add)."
+      data-en="iPhone (Safari): tap Share → “Add to Home Screen” → “Add”."
+    >iPhone (Safari): اضغطي «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)، ثم «إضافة» (Add).</p>
+  </div>
+</details>
 
 <section class="hero">
  <h1 data-ar="اختيارات SHEIN لإطلالات أنيقة" data-en="Curated SHEIN picks for elegant looks">اختيارات SHEIN لإطلالات أنيقة</h1>
