@@ -20,5 +20,19 @@
       "sizes": "512x512",
       "type": "image/png"
     }
+],
+  "shortcuts": [
+    {
+      "name": "الحوامل",
+      "url": "/maternity.html"
+    },
+    {
+      "name": "هدايا للرجال",
+      "url": "/gifts-for-him.html"
+    },
+    {
+      "name": "فساتين السهرة",
+      "url": "/evening-dresses.html"
+    }
   ]
 }
