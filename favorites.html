@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مفضلتي | بنفسج</title>
+  <meta name="description" content="المنتجات التي حفظتِها في مفضلتك على بنفسج.">
+  <link rel="canonical" href="https://banafsajcom.com/favorites.html">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#43205C">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try {
+        var queryLang = new URLSearchParams(location.search).get('lang');
+        var savedLang = localStorage.getItem('lang');
+        if (queryLang === 'ar' || queryLang === 'en') {
+          lang = queryLang;
+        } else if (savedLang === 'ar' || savedLang === 'en') {
+          lang = savedLang;
+        }
+      } catch (e) {}
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    })();
+  </script>
+
+  <style>
+    :root {
+      --deep: #43205C;
+      --plum: #4A3A52;
+      --violet: #9B4DB0;
+      --violet-dark: #7E3A92;
+      --mist: #F8F5FA;
+      --lilac: #D1C4E9;
+    }
+
+    * { box-sizing: border-box; }
+
+    html[lang="en"] .ar,
+    html[lang="ar"] .en {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      background: var(--mist);
+      color: var(--plum);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: var(--violet); }
+
+    .top {
+      background: var(--deep);
+      color: #fff;
+    }
+
+    .wrap {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .top .wrap,
+    .top nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .top nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-inline-start: 1rem;
+    }
+
+    .lang {
+      border: 1px solid #fff;
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      padding: .4rem .9rem;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    main { padding-bottom: 2rem; }
+
+    .page-heading { padding-top: 2rem; }
+
+    .page-heading h1 {
+      margin: 0 0 .5rem;
+      color: var(--deep);
+    }
+
+    .page-heading p { margin-top: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--lilac);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #EFE8F6;
+    }
+
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: .65rem;
+      padding: .8rem;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+
+    .price {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .buy,
+    .remove {
+      display: block;
+      width: 100%;
+      border-radius: 999px;
+      padding: .65rem;
+      font: inherit;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .buy {
+      margin-top: auto;
+      background: var(--violet);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .buy:hover { background: var(--violet-dark); }
+
+    .remove {
+      border: 1px solid var(--lilac);
+      background: #fff;
+      color: var(--plum);
+    }
+
+    .remove:hover {
+      border-color: #C2185B;
+      color: #C2185B;
+    }
+
+    .empty {
+      margin-top: 1.5rem;
+      border: 1px solid var(--lilac);
+      border-radius: 14px;
+      background: #fff;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .empty a { font-weight: 700; }
+
+    footer {
+      border-top: 1px solid var(--lilac);
+      background: #fff;
+    }
+
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #E066FF;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <span class="ar">بنفسج</span>
+        <span class="en">Banafsaj</span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <a href="/">
+          <span class="ar">الرئيسية</span>
+          <span class="en">Home</span>
+        </a>
+        <a href="/skirts.html">
+          <span class="ar">تصفحي المنتجات</span>
+          <span class="en">Browse products</span>
+        </a>
+        <button type="button" class="lang" id="langButton">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-heading">
+      <h1>
+        <span class="ar">مفضلتي</span>
+        <span class="en">My favorites</span>
+      </h1>
+      <p>
+        <span class="ar">المنتجات التي حفظتِها على هذا الجهاز.</span>
+        <span class="en">Products you saved on this device.</span>
+      </p>
+    </section>
+
+    <p id="favoritesCount" aria-live="polite"></p>
+    <section id="favoritesGrid" class="grid" aria-label="المنتجات المفضلة"></section>
+
+    <div id="emptyMessage" class="empty" hidden>
+      <p>
+        <span class="ar">لم تحفظي أي منتجات بعد.</span>
+        <span class="en">You haven't saved any products yet.</span>
+      </p>
+      <a href="/skirts.html">
+        <span class="ar">تصفحي المنتجات</span>
+        <span class="en">Browse products</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="روابط التذييل">
+        <a href="/">
+          <span class="ar">الرئيسية</span>
+          <span class="en">Home</span>
+        </a>
+        <a href="/about.html">
+          <span class="ar">من نحن</span>
+          <span class="en">About</span>
+        </a>
+        <a href="/contact.html">
+          <span class="ar">تواصل معنا</span>
+          <span class="en">Contact</span>
+        </a>
+        <a href="/privacy.html">
+          <span class="ar">سياسة الخصوصية</span>
+          <span class="en">Privacy Policy</span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="site-config.js?v=favorites1"></script>
+  <script src="products.js"></script>
+  <script>
+    (function () {
+      var lang = document.documentElement.lang || 'ar';
+      var grid = document.getElementById('favoritesGrid');
+      var count = document.getElementById('favoritesCount');
+      var emptyMessage = document.getElementById('emptyMessage');
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
+          return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+          }[char];
+        });
+      }
+
+      function renderFavorites() {
+        var savedIds = readFavoriteIds();
+        var savedProducts = savedIds
+          .map(function (id) {
+            return myProducts.find(function (product) {
+              return String(product.id) === String(id);
+            });
+          })
+          .filter(Boolean);
+
+        grid.innerHTML = '';
+
+        if (lang === 'ar') {
+          count.textContent = 'عدد المنتجات المحفوظة: ' + savedProducts.length;
+        } else {
+          count.textContent = 'Saved products: ' + savedProducts.length;
+        }
+
+        emptyMessage.hidden = savedProducts.length > 0;
+
+        savedProducts.forEach(function (product) {
+          var name = lang === 'en'
+            ? (product.name_en || product.name_ar || '')
+            : (product.name_ar || product.name_en || '');
+
+          var price = Number(product.price);
+          var priceText = Number.isFinite(price)
+            ? '<p class="price">' +
+              (lang === 'en' ? 'Approx. $' : 'السعر التقريبي: $') +
+              escapeHtml(price.toFixed(2)) +
+              '</p>'
+            : '';
+
+          var card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML =
+            '<img src="' + escapeHtml(product.image || '') + '" alt="' + escapeHtml(name) + '" loading="lazy">' +
+            '<div class="card-body">' +
+              '<h2>' + escapeHtml(name) + '</h2>' +
+              priceText +
+              '<a class="buy" href="' + escapeHtml(product.url || '#') + '" target="_blank" rel="noopener noreferrer">' +
+                (lang === 'en' ? 'View on SHEIN' : 'شاهدي المنتج في Shein') +
+              '</a>' +
+              '<button type="button" class="remove" data-remove-id="' + escapeHtml(product.id) + '">' +
+                (lang === 'en' ? 'Remove from favorites' : 'إزالة من المفضلة') +
+              '</button>' +
+            '</div>';
+
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('langButton').addEventListener('click', function () {
+        lang = lang === 'ar' ? 'en' : 'ar';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+        try {
+          localStorage.setItem('lang', lang);
+        } catch (e) {}
+
+        this.textContent = lang === 'ar' ? 'English' : 'عربي';
+        renderFavorites();
+      });
+
+      grid.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-remove-id]');
+        if (!button) return;
+
+        var id = String(button.getAttribute('data-remove-id'));
+        var remainingIds = readFavoriteIds().filter(function (savedId) {
+          return String(savedId) !== id;
+        });
+
+        try {
+          localStorage.setItem('banafsaj-favorites-v1', JSON.stringify(remainingIds));
+          renderFavorites();
+        } catch (e) {
+          alert(lang === 'en'
+            ? 'Could not update favorites on this device.'
+            : 'تعذّر تحديث المفضلة على هذا الجهاز.');
+        }
+      });
+
+      renderFavorites();
+    })();
+  </script>
+</body>
+</html>
