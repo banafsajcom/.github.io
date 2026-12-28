@@ -137,7 +137,29 @@
     const name=lang==='ar'?(p.name_ar||p.name_en||''):(p.name_en||p.name_ar||'');
     const value=Number(p.price)||0;
     const price=value>0?`≈ <bdi dir="ltr">$${value.toFixed(2)}</bdi><small>${T.note[lang]}</small>`:'';
-    return `<article class="card"><img src="${esc(p.image)}" alt="${esc(name)}" width="300" height="400" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400?text=Banafsaj'"><div class="card-body"><h3 class="card-title" dir="auto">${esc(name)}</h3><div class="price">${price}</div><a class="buy" href="${esc(url)}" target="_blank" rel="sponsored noopener">${T.buy[lang]}</a><button type="button" class="report" onclick="reportBroken('${esc(p.id)}',this)">${T.report[lang]}</button></div></article>`;
+    return `<article class="card"><img src="${esc(p.image)}" alt="${esc(name)}" width="300" height="400" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400?text=Banafsaj'"><div class="card-body"><h3 class="card-title" dir="auto">${esc(name)}</h3><div class="price">${price}</div><a class="buy" href="${esc(url)}" target="_blank" rel="sponsored noopener">${T.buy[lang]}</a>
+    <button
+  type="button"
+  data-title="${esc(name)}"
+  data-url="${esc(url)}"
+  onclick="shareProduct(this)"
+  style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:9px;border:1px solid #6B2D7B;border-radius:8px;background:#fff;color:#6B2D7B;font:inherit;cursor:pointer"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path
+      fill="currentColor"
+      d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.27 3.27 0 0 0 0-1.39l7.05-4.11A3 3 0 1 0 15 5c0 .24.03.47.09.69L8.04 9.8a3 3 0 1 0 0 4.39l7.12 4.16c-.05.2-.08.42-.08.65a3 3 0 1 0 3-2.92z"
+    />
+  </svg>
+  <span>${lang === 'en' ? 'Share product' : 'مشاركة المنتج'}</span>
+</button>
+    <button type="button" class="report" onclick="reportBroken('${esc(p.id)}',this)">${T.report[lang]}</button></div></article>`;
   }
   function appendCards(from,to){items.slice(from,to).forEach(p=>grid.insertAdjacentHTML('beforeend',card(p)));}
   function renderAll(){grid.innerHTML='';if(!items.length){grid.innerHTML='<p class="empty">'+T.empty[lang]+'</p>';countEl.textContent='';moreBtn.hidden=true;return;}appendCards(0,shown);countEl.textContent=items.length+T.count[lang];moreBtn.hidden=shown>=items.length;}
