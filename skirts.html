@@ -325,6 +325,15 @@
           <h3 class="card-title" dir="auto">${esc(name)}</h3>
           <div class="price">${price}</div>
           <a class="buy" href="${esc(url)}" target="_blank" rel="sponsored noopener">${T.buy[lang]}</a>
+          <button
+  type="button"
+  data-title="${esc(name)}"
+  data-url="${esc(url)}"
+  onclick="shareProduct(this)"
+  style="width:100%;margin-top:8px;padding:9px;border:1px solid #6B2D7B;border-radius:8px;background:#fff;color:#6B2D7B;font:inherit;cursor:pointer"
+>
+  ${lang === 'en' ? 'Share product' : 'مشاركة المنتج'}
+</button>
           <button type="button" class="report" onclick="reportBroken('${esc(p.id)}', this)">${T.report[lang]}</button>
         </div>
       </article>`;
