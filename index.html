@@ -305,6 +305,40 @@ html[dir="ltr"] .nav-menu .nav-more::after {
     white-space: nowrap !important;
   }
 }
+  .favorites-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: calc(100% - 1rem);
+  max-width: 1200px;
+  margin: 10px auto;
+  padding: 8px 12px;
+  border: 1px solid #E49A9A;
+  border-radius: 12px;
+  background: #FFF0F0;
+  color: #4A1C55;
+  font-size: clamp(10px, 1.25vw, 15px);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.favorites-notice__heart {
+  color: #B42318;
+  font-size: 1.25em;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 480px) {
+  .favorites-notice {
+    padding: 7px 8px;
+    gap: .35rem;
+    font-size: 10px;
+  }
+}
   </style>
  <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -355,6 +389,13 @@ html[dir="ltr"] .nav-menu .nav-more::after {
 </nav>
   </div>
 </header>
+ <div class="favorites-notice" role="note">
+  <span class="favorites-notice__heart" aria-hidden="true">♡</span>
+  <span
+    data-ar="مفضلتكِ خاصة بكِ ومحفوظة على جهازكِ فقط."
+    data-en="Your favorites are private and saved only on this device."
+  >مفضلتكِ خاصة بكِ ومحفوظة على جهازكِ فقط.</span>
+</div>
 
 <section class="hero">
  <h1 data-ar="اختيارات SHEIN لإطلالات أنيقة" data-en="Curated SHEIN picks for elegant looks">اختيارات SHEIN لإطلالات أنيقة</h1>
