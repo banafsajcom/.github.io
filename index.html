@@ -786,7 +786,84 @@ function reportBroken(id, btn) {
     } else { btn.disabled = false; btn.textContent = ar ? 'تعذر الإرسال' : 'Failed to send'; }
   }).catch(() => { btn.disabled = false; btn.textContent = ar ? 'تعذر الإرسال' : 'Failed to send'; });
 }
-// 1. دالة مساعدة لإنشاء كارت المنتج (لتجنب تكرار الكود وإحداث أخطاء)
+function homeFavoriteIds() {
+  try {
+    const ids = JSON.parse(localStorage.getItem('banafsaj-favorites-v1') || '[]');
+    return Array.isArray(ids) ? ids.map(String) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function homeFavoriteButton(p) {
+  const id = String(p.id);
+  const saved = homeFavoriteIds().includes(id);
+  const label = currentLang === 'en'
+    ? (saved ? 'Saved in favorites' : 'Add to favorites')
+    : (saved ? 'في المفضلة' : 'أضيفي إلى المفضلة');
+
+  return `
+    <button
+      type="button"
+      class="home-favorite-toggle"
+      data-product-id="${id}"
+      onclick="homeToggleFavorite(this)"
+      aria-label="${label}"
+      aria-pressed="${saved}"
+      style="position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;padding:0;display:grid;place-items:center;border:1px solid #D1C4E9;border-radius:50%;background:rgba(255,255,255,.96);color:${saved ? '#C2185B' : '#6B2D7B'};box-shadow:0 2px 8px rgba(0,0,0,.16);cursor:pointer"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          class="home-favorite-heart"
+          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+          fill="${saved ? 'currentColor' : 'none'}"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+      </svg>
+      <span
+        class="home-favorite-label"
+        style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"
+      >${label}</span>
+    </button>`;
+}
+
+function homeToggleFavorite(button) {
+  const id = String(button.dataset.productId || '');
+  if (!id) return;
+
+  let ids = homeFavoriteIds();
+  if (ids.includes(id)) {
+    ids = ids.filter(savedId => savedId !== id);
+  } else {
+    ids.push(id);
+  }
+
+  try {
+    localStorage.setItem('banafsaj-favorites-v1', JSON.stringify(ids));
+  } catch (e) {
+    alert(currentLang === 'en'
+      ? 'Could not save this favorite on this device.'
+      : 'تعذّر حفظ المنتج في المفضلة على هذا الجهاز.');
+    return;
+  }
+
+  const saved = ids.includes(id);
+  const label = currentLang === 'en'
+    ? (saved ? 'Saved in favorites' : 'Add to favorites')
+    : (saved ? 'في المفضلة' : 'أضيفي إلى المفضلة');
+
+  button.setAttribute('aria-pressed', String(saved));
+  button.setAttribute('aria-label', label);
+  button.style.color = saved ? '#C2185B' : '#6B2D7B';
+
+  const heart = button.querySelector('.home-favorite-heart');
+  if (heart) heart.setAttribute('fill', saved ? 'currentColor' : 'none');
+
+  const text = button.querySelector('.home-favorite-label');
+  if (text) text.textContent = label;
+}
+   // 1. دالة مساعدة لإنشاء كارت المنتج (لتجنب تكرار الكود وإحداث أخطاء)
 function createProductCard(p) {
   if (p.status === 'dead') return '';
   let finalUrl = p.url || p.affiliateUrl || '#';
