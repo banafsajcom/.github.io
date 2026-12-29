@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#6B2D7B">
+  <title>الصفحة غير موجودة | بنفسج</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --purple: #6B2D7B;
+      --purple-dark: #4A1C55;
+      --background: #F8F5FA;
+      --text: #2D1B36;
+      --border: #E8DFF0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Cairo", sans-serif;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 5%;
+      background: var(--purple-dark);
+      color: white;
+    }
+
+    .brand {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .language-button {
+      padding: 8px 16px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 999px;
+      background: transparent;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    main {
+      width: min(900px, 92%);
+      margin: 40px auto;
+      flex: 1;
+    }
+
+    .panel {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 8px 28px rgba(45, 27, 54, .07);
+      text-align: center;
+    }
+
+    .error-code {
+      margin: 0;
+      color: var(--purple);
+      font-size: clamp(3.5rem, 12vw, 6rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    h1 {
+      margin: 12px 0;
+      color: var(--purple-dark);
+      font-size: clamp(1.4rem, 5vw, 2rem);
+    }
+
+    .message {
+      margin: 0 auto 24px;
+      max-width: 600px;
+      color: #5d5262;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid var(--purple);
+      border-radius: 999px;
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .button.primary {
+      background: var(--purple);
+      color: white;
+    }
+
+    h2 {
+      margin: 20px 0 14px;
+      color: var(--purple-dark);
+      font-size: 1.2rem;
+    }
+
+    .category-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .category-links a {
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--purple-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .category-links a:hover {
+      border-color: var(--purple);
+      background: #F8F1FA;
+    }
+
+    footer {
+      padding: 18px;
+      color: #746879;
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 500px) {
+      .panel {
+        padding: 24px 16px;
+      }
+
+      header {
+        padding: 12px 4%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="/" data-ar="بنفسج" data-en="Banafsaj">بنفسج</a>
+    <button class="language-button" id="langBtn" type="button" onclick="toggleLang()">English</button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <p class="error-code">404</p>
+
+      <h1 data-ar="عذرًا، لم نجد هذه الصفحة" data-en="Sorry, we couldn't find this page">
+        عذرًا، لم نجد هذه الصفحة
+      </h1>
+
+      <p class="message"
+         data-ar="ربما تغيّر الرابط أو كُتب بطريقة غير صحيحة. يمكنك العودة إلى الرئيسية أو اختيار أحد الأقسام."
+         data-en="The link may have changed or been typed incorrectly. You can return to the home page or choose a section.">
+        ربما تغيّر الرابط أو كُتب بطريقة غير صحيحة. يمكنك العودة إلى الرئيسية أو اختيار أحد الأقسام.
+      </p>
+
+      <div class="actions">
+        <a class="button primary" href="/"
+           data-ar="العودة إلى الرئيسية" data-en="Go to Home">العودة إلى الرئيسية</a>
+        <a class="button" href="/contact.html"
+           data-ar="تواصلي معنا" data-en="Contact Us">تواصلي معنا</a>
+      </div>
+
+      <h2 data-ar="تصفحي أقسام بنفسج" data-en="Browse Banafsaj Sections">
+        تصفحي أقسام بنفسج
+      </h2>
+
+      <nav class="category-links">
+        <a href="/evening-dresses.html" data-ar="فساتين السهرة" data-en="Evening Dresses">فساتين السهرة</a>
+        <a href="/coats-jackets.html" data-ar="المعاطف والجاكيتات" data-en="Coats and Jackets">المعاطف والجاكيتات</a>
+        <a href="/wedding-dresses.html" data-ar="فساتين الزفاف" data-en="Wedding Dresses">فساتين الزفاف</a>
+        <a href="/loungewear-pajamas.html" data-ar="ملابس المنزل والنوم" data-en="Loungewear and Pajamas">ملابس المنزل والنوم</a>
+        <a href="/modest-fashion.html" data-ar="الأزياء المحتشمة" data-en="Modest Fashion">الأزياء المحتشمة</a>
+        <a href="/skirts.html" data-ar="التنانير" data-en="Skirts">التنانير</a>
+        <a href="/tops-sweaters.html" data-ar="البلوزات والكنزات" data-en="Tops and Sweaters">البلوزات والكنزات</a>
+        <a href="/shoes-boots.html" data-ar="الأحذية والبوتات" data-en="Shoes and Boots">الأحذية والبوتات</a>
+        <a href="/bags.html" data-ar="الحقائب" data-en="Bags">الحقائب</a>
+        <a href="/jewelry.html" data-ar="المجوهرات" data-en="Jewelry">المجوهرات</a>
+        <a href="/watches.html" data-ar="الساعات" data-en="Watches">الساعات</a>
+        <a href="/perfumes.html" data-ar="العطور والبخور" data-en="Perfumes and Bakhoor">العطور والبخور</a>
+        <a href="/sets-suits.html" data-ar="الأطقم والبدلات" data-en="Sets and Suits">الأطقم والبدلات</a>
+        <a href="/maternity.html" data-ar="ملابس الحوامل" data-en="Maternity">ملابس الحوامل</a>
+        <a href="/beauty.html" data-ar="التجميل" data-en="Beauty">التجميل</a>
+        <a href="/gifts-for-him.html" data-ar="هدايا للرجال" data-en="Gifts for Him">هدايا للرجال</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer data-ar="بنفسج — دليل منتجات Shein المختارة" data-en="Banafsaj — A guide to selected SHEIN products">
+    بنفسج — دليل منتجات Shein المختارة
+  </footer>
+
+  <script>
+    let currentLang = "ar";
+
+    function toggleLang() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      const isArabic = currentLang === "ar";
+
+      document.documentElement.lang = isArabic ? "ar" : "en";
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = isArabic ? "English" : "العربية";
+
+      document.querySelectorAll("[data-ar]").forEach((element) => {
+        element.textContent = isArabic ? element.dataset.ar : element.dataset.en;
+      });
+    }
+  </script>
+</body>
+</html>
