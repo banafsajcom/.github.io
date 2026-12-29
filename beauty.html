@@ -54,6 +54,9 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
  /* شبكات المنتجات على الهاتف: عمودان */
 @media (max-width: 650px) {
+  .grid .card img {
+  height: auto !important;
+}
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .65rem;
