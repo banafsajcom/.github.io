@@ -257,7 +257,7 @@
   const langBtn = document.getElementById('langBtn');
   let shown = Math.min(PAGE_SIZE, items.length);
 
-  function card(p) {
+  function card(p, isLcp) {
     let url = p.url || p.affiliateUrl || '#';
     if (url !== '#' && AFFILIATE_TRACKING.indexOf('ضع_') !== 0 && url.indexOf(AFFILIATE_TRACKING) === -1) {
       url += (url.indexOf('?') > -1 ? '&' : '?') + AFFILIATE_TRACKING;
@@ -267,7 +267,7 @@
     const price = v > 0 ? `≈ <bdi dir="ltr">$${v.toFixed(2)}</bdi><small>${T.note[lang]}</small>` : '';
     return `
       <article class="card">
-        <img src="${esc(p.image)}" alt="${esc(name)}" width="300" height="400" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x400?text=Banafsaj'">
+        <img src="${esc(p.image)}" alt="${esc(name)}" width="300" height="400" ${isLcp ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='https://placehold.co/300x400?text=Banafsaj'">
         <div class="card-body">
           <h3 class="card-title" dir="auto">${esc(name)}</h3>
           <div class="price">${price}</div>
@@ -323,8 +323,8 @@
   }
 
   function appendCards(from, to) {
-    items.slice(from, to).forEach((p) => grid.insertAdjacentHTML('beforeend', card(p)));
-  }
+  items.slice(from, to).forEach((p, i) => grid.insertAdjacentHTML('beforeend', card(p, from === 0 && i === 0)));
+}
 
   function renderAll() {
     grid.innerHTML = '';
