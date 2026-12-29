@@ -52,6 +52,13 @@
     @media(max-width:650px){.top .wrap{align-items:flex-start}.top-right{width:100%;justify-content:space-between}.nav{gap:.65rem}.nav a{font-size:.82rem}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.card-body{padding:.42rem;gap:.32rem}.card-title{font-size:.72rem;line-height:1.45;min-height:3.15em}.price{font-size:.76rem}.price small{font-size:.56rem}.buy{font-size:.68rem;padding:.4rem .15rem}.report{font-size:.62rem;padding:.1rem}.hero{padding:1.25rem 0 1.6rem}.lead{font-size:.95rem}}
     @media(max-width:350px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+ /* شبكات المنتجات على الهاتف: عمودان */
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+  }
+}
   </style>
   <link rel="manifest" href="/manifest.webmanifest">
 </head>
