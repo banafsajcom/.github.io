@@ -117,6 +117,10 @@
     .compare-table tr:nth-child(even) { background: #faf7fc; }
   /* شبكات المنتجات على الهاتف: عمودان */
 @media (max-width: 650px) {
+  .grid .card img {
+  height: auto !important;
+  aspect-ratio: 3 / 4;
+}
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .65rem;
