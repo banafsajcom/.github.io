@@ -323,7 +323,7 @@
   }
 
   function appendCards(from, to) {
-  items.slice(from, to).forEach((p, i) => grid.insertAdjacentHTML('beforeend', card(p, from === 0 && i === 0)));
+  items.slice(from, to).forEach((p) => grid.insertAdjacentHTML('beforeend', card(p, String(p.id) === '64')));
 }
 
   function renderAll() {
